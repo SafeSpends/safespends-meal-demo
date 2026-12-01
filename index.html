@@ -12,7 +12,6 @@
     --btn:#466B31; --btnDeep:#3A5A29; --leaf:#466B31;
     --deep:#3A5A29; --deep2:#2E4A24; --panel:#E3EAD6; --panelInk:#2E4A24; --panelMut:#566050; --amber:#b97f10;
     --bad:#c0392b; --r:22px; --nav:rgba(245,246,245,0.94);
-    --arcbg:#FBF3DF; --arcfoot:#DDE8CC; --arcgold:#E9A94B;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -54,7 +53,7 @@
   input:focus,select:focus,textarea:focus{outline:2px solid var(--acc); outline-offset:0; border-color:transparent}
   textarea{min-height:90px; resize:vertical}
   label.lbl{display:block; font-size:12px; font-weight:700; color:var(--mut); margin:12px 0 6px; text-transform:uppercase; letter-spacing:1px}
-  /* hero — tonight's dinner is a white card; the stat row keeps the one dark card */
+  /* hero — tonight's dinner is a white card */
   .hero{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; margin-bottom:20px; position:relative; color:var(--ink); box-shadow:0 1px 2px rgba(35,42,31,0.04)}
   .hero .lab{font-size:12.5px; font-weight:800; letter-spacing:1.6px; color:var(--acc); text-transform:uppercase}
   .hero .meal{font-size:36px; font-weight:700; letter-spacing:-.5px; line-height:1.12; margin:4px 0 2px; color:var(--ink)}
@@ -63,40 +62,20 @@
   .notice{background:#fdf3dc;border:1px solid var(--amber);border-radius:12px;padding:12px 14px;color:#5b4305; position:relative}
   .demobanner{background:var(--acc); color:var(--accInk); font-weight:800; text-align:center; padding:10px 12px; border-radius:12px; margin-bottom:12px; font-size:14px}
   .flag{background:#fdeceb;border:1px solid #e8a49b;border-radius:12px;padding:10px 13px;color:#7a2318;font-size:13.5px}
-  /* week arc hero — tonight's dinner under the week's arc */
-  .arc-hero{background:var(--arcbg); border:1px solid var(--line); border-radius:24px; margin-bottom:20px; overflow:hidden; box-shadow:0 1px 2px rgba(35,42,31,0.04)}
-  .arc-scene{position:relative}
-  .arc-svg{display:block; width:100%; height:auto}
-  .arc-cloud{fill:#FFFFFF; opacity:.92}
-  .arc-path{fill:none; stroke:var(--arcgold); stroke-width:3; stroke-linecap:round}
-  .arc-hill{fill:var(--arcfoot)}
-  .arc-halo{fill:var(--arcgold); opacity:.25}
-  .arc-sun{fill:var(--arcgold)}
-  .arc-ic circle{fill:var(--card); stroke:#D8DCD4; stroke-width:1.5}
-  .arc-ic text{fill:var(--ink); font-size:12px; font-weight:800; text-anchor:middle; dominant-baseline:central}
-  .arc-ic.today circle{stroke:var(--acc); stroke-width:2.5}
-  .arc-ic .ring{fill:none; stroke:var(--acc); opacity:.35; stroke-width:1.5}
-  .arc-ends{position:absolute; left:0; right:0; bottom:2px; display:flex; justify-content:space-between; padding:0 12px; font-size:11px; font-weight:700; color:var(--mut); pointer-events:none}
-  .arc-centre{position:absolute; left:0; right:0; bottom:26px; text-align:center; padding:0 16px; pointer-events:none}
-  .arc-centre .arc-lab{font-size:12.5px; font-weight:800; letter-spacing:1.6px; color:var(--acc); text-transform:uppercase}
-  .arc-centre .arc-meal{font-size:32px; font-weight:700; letter-spacing:-.5px; line-height:1.12; margin:4px 0 2px; color:var(--ink)}
-  .arc-centre .arc-meta{color:var(--mut); font-size:14.5px}
-  .arc-centre .arc-meta b{color:var(--ink)}
-  .arc-foot{display:flex; gap:12px; align-items:stretch; background:var(--arcfoot); padding:16px; flex-wrap:wrap}
-  .arc-mini{flex:1; min-width:150px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
-  .arc-mini-k{font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--mut)}
-  .arc-mini-v{font-size:24px; font-weight:800; margin-top:2px; font-variant-numeric:tabular-nums}
-  .arc-mini-v.warn{color:var(--bad)}
-  .arc-mini-s{font-size:12.5px; color:var(--mut); margin-top:2px}
-  .arc-bar{height:8px; background:var(--card2); border-radius:999px; margin-top:8px; overflow:hidden}
-  .arc-bar span{display:block; height:100%; background:var(--acc); border-radius:999px}
-  .arc-status{flex:1.2; min-width:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; padding:4px 6px}
-  .arc-status .arc-st{font-weight:700; font-size:14.5px; color:var(--ink)}
+  /* stat row — tonight's numbers at a glance (round-4 layout) */
+  .stats{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:20px; margin-bottom:20px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:0 1px 2px rgba(35,42,31,0.04); position:relative}
+  .stat.hero-stat{background:var(--accSoft)}
+  .stat-lab{font-size:16px; font-weight:600; color:var(--mut)}
+  .stat-num{font-size:48px; font-weight:800; letter-spacing:-1px; line-height:1.05; margin-top:4px; font-variant-numeric:tabular-nums}
+  .hero-stat .stat-num{color:var(--panelInk)}
+  .stat-sub{font-size:14px; color:var(--mut); margin-top:6px}
+  .hero-stat .stat-sub{color:var(--panelMut)}
+  .trend{display:inline-block; margin-top:10px; font-size:12.5px; font-weight:700; background:var(--card); border:1px solid var(--line); color:var(--acc); border-radius:999px; padding:4px 10px}
+  .trend.over{color:var(--bad)}
+  .stat-arrow{position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; background:var(--card); border:1px solid var(--line); color:var(--acc); font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer}
   @media (max-width:640px){
-    .arc-centre{position:static; padding:12px 16px 14px}
-    .arc-centre .arc-meal{font-size:24px}
-    .arc-foot{flex-direction:column}
-    .arc-status{order:3}
+    .stats{grid-template-columns:1fr}
   }
   /* chips + tags */
   .chip{display:inline-block;background:#E3EAD6;color:var(--deep);font-size:11.5px;font-weight:700;padding:3px 10px;border:1px solid #C8D6B4;border-radius:999px;margin:2px 4px 2px 0; min-height:22px; line-height:1.3}
@@ -338,10 +317,8 @@
     --btn:#466B31; --btnDeep:#3A5A29; --leaf:#7CB368;
     --deep:#A8D49A; --deep2:#7CB368; --panel:#12291B; --panelInk:#EAF5EC; --panelMut:#B9C9B4; --amber:#e0a83c;
     --bad:#ff8a7a; --nav:rgba(16,26,19,0.94);
-    --arcbg:#1E2F23; --arcfoot:#223A28;
     color-scheme:dark;
   }
-  body.dark .arc-cloud{fill:#2A4636; opacity:.55}
   body.dark .side button.nav.on{color:#f1ebe4}
   body.dark .brand{color:#f1ebe4}
   body.dark .chip{background:#223A28;color:#A8D49A;border-color:#2A5238}
@@ -352,8 +329,8 @@
   body.dark .flag{background:#3a1d18; border-color:#6b322a; color:#ffb3a6}
   /* hover lift — desktop pointers only, so nothing sticks on touch */
   @media (hover:hover){
-    .card,.hero,.arc-hero,.daycard,.member{transition:transform .15s ease, box-shadow .15s ease}
-    .card:hover,.hero:hover,.arc-hero:hover,.daycard:hover,.member:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(70,107,49,0.10)}
+    .card,.hero,.stat,.daycard,.member{transition:transform .15s ease, box-shadow .15s ease}
+    .card:hover,.hero:hover,.stat:hover,.daycard:hover,.member:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(70,107,49,0.10)}
   }
   /* reduced motion: everything instant */
   @media (prefers-reduced-motion: reduce){
@@ -415,49 +392,23 @@
   </div>
 
   <div class="view on" id="view-tonight">
-    <section class="arc-hero" id="arcHero" aria-label="Tonight's dinner and this week's plan">
-      <div class="arc-scene">
-        <svg class="arc-svg" viewBox="0 0 600 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <g>
-            <g class="arc-cloud"><ellipse cx="92" cy="52" rx="34" ry="16"/><ellipse cx="118" cy="44" rx="26" ry="14"/><ellipse cx="66" cy="58" rx="22" ry="11"/></g>
-            <g class="arc-cloud"><ellipse cx="470" cy="38" rx="30" ry="13"/><ellipse cx="492" cy="30" rx="22" ry="11"/></g>
-            <g class="arc-cloud"><ellipse cx="540" cy="86" rx="24" ry="11"/><ellipse cx="560" cy="78" rx="18" ry="9"/></g>
-            <g class="arc-cloud"><ellipse cx="180" cy="96" rx="22" ry="10"/><ellipse cx="198" cy="89" rx="16" ry="8"/></g>
-            <g class="arc-cloud"><ellipse cx="150" cy="58" rx="22" ry="10"/><ellipse cx="168" cy="51" rx="16" ry="8"/></g>
-            <g class="arc-cloud"><ellipse cx="250" cy="118" rx="22" ry="10"/><ellipse cx="268" cy="111" rx="16" ry="8"/></g>
-            <g class="arc-cloud"><ellipse cx="430" cy="128" rx="22" ry="10"/><ellipse cx="448" cy="121" rx="16" ry="8"/></g>
-          </g>
-          <path class="arc-path" d="M 56 182 Q 300 -26 544 182" fill="none"/>
-          <path class="arc-hill" d="M 0 196 Q 150 178 300 186 T 600 180 V 210 H 0 Z"/>
-          <circle id="arcHalo" class="arc-halo" r="18" cx="300" cy="44"/>
-          <circle id="arcSun" class="arc-sun" r="11" cx="300" cy="44"/>
-          <g id="arcIcons"></g>
-        </svg>
-        <div class="arc-ends"><span>Week starts · Sunday</span><span>Week ends · Saturday</span></div>
-        <div class="arc-centre">
-          <div class="arc-lab">Tonight's dinner</div>
-          <div class="arc-meal" id="arcMeal">—</div>
-          <div class="arc-meta" id="arcMeta"></div>
-        </div>
+    <div class="stats">
+      <div class="stat hero-stat">
+        <div class="stat-lab">Dinners this week</div>
+        <div class="stat-num" id="stWeekCost">—</div>
+        <div class="stat-sub" id="stWeekCostSub"></div>
+        <span class="trend" id="stTrend"></span>
+        <button class="stat-arrow" id="statArrow" type="button" aria-label="View week plan">↗</button>
       </div>
-      <div class="arc-foot">
-        <div class="arc-mini">
-          <div class="arc-mini-k">Grocery budget</div>
-          <div class="arc-mini-v" id="arcBudgetLeft">—</div>
-          <div class="arc-bar"><span id="arcBudgetBar" style="width:0%"></span></div>
-          <div class="arc-mini-s" id="arcBudgetSub"></div>
-        </div>
-        <div class="arc-status">
-          <div class="arc-st" id="arcStatus">—</div>
-          <button class="btn ghost small" id="arcWeekBtn" type="button">View week plan</button>
-        </div>
-        <div class="arc-mini">
-          <div class="arc-mini-k">In the freezer</div>
-          <div class="arc-mini-v" id="arcFreezer">—</div>
-          <div class="arc-mini-s">things ready to use</div>
-        </div>
+      <div class="stat">
+        <div class="stat-lab">Planned dinners</div>
+        <div class="stat-num" id="stPlanned">—</div>
       </div>
-    </section>
+      <div class="stat">
+        <div class="stat-lab">Weekly budget</div>
+        <div class="stat-num" id="stBudget">—</div>
+      </div>
+    </div>
     <div class="tonight-grid">
     <div class="tcol-main">
     <section class="hero" id="tonightHero">
@@ -1251,7 +1202,7 @@ var leavingTimer=null;
 function staggerActive(){
   var view=document.querySelector('.view.on');
   if(!view)return;
-  var cards=view.querySelectorAll('.card, .hero, .arc-hero, .daycard, .rcard, .member, .stepbig, .timerbox, .notice, .going-tile');
+  var cards=view.querySelectorAll('.card, .hero, .stat, .daycard, .rcard, .member, .stepbig, .timerbox, .notice, .going-tile');
   cards.forEach(function(el,i){
     var d=Math.min(i,6)*45;
     el.style.setProperty('--d',d+'ms');
@@ -1268,7 +1219,9 @@ function animateStats(){
   if(typeof requestAnimationFrame!=='function')return;
   try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){return;}
   var defs=[
-    {id:'arcBudgetLeft',kind:'money'}
+    {id:'stWeekCost',kind:'money'},
+    {id:'stPlanned',kind:'count'},
+    {id:'stBudget',kind:'money'}
   ];
   var targets=[];
   defs.forEach(function(def){
@@ -1440,7 +1393,7 @@ function renderTonight(){
   });
   document.getElementById('btnUndoTonight').style.display=t.change?'':'none';
   document.getElementById('planState').textContent=t.change?('Tonight only: '+(t.change==='swap'?'swapped to a quick recipe.':t.change==='leftovers'?'leftovers from the shelf.':'eat out.')):'Tonight follows the week plan.';
-  renderArcHero();
+  renderStats();
   var strip=document.getElementById('weekStrip');
   var order=[6,0,1,2,3,4,5];
   strip.innerHTML=order.map(function(i){
@@ -1464,70 +1417,22 @@ function renderTonight(){
   renderRequests();
   renderGoing();
 }
-/* ---- week arc hero: the week's dinners on an arc, tonight in the middle ---- */
-var ARC_P0={x:56,y:182}, ARC_C={x:300,y:-26}, ARC_P2={x:544,y:182};
-function arcPoint(t){
-  var u=1-t;
-  return {
-    x:u*u*ARC_P0.x+2*u*t*ARC_C.x+t*t*ARC_P2.x,
-    y:u*u*ARC_P0.y+2*u*t*ARC_C.y+t*t*ARC_P2.y
-  };
-}
-/* the SVG namespace URI is a DOM identifier, never a fetched resource —
-   written split so the file keeps zero literal http(s) references */
-var SVGNS='http'+'://www.w3.org/2000/svg';
-function svgEl(tag,attrs){
-  var el=document.createElementNS(SVGNS,tag);
-  if(attrs)Object.keys(attrs).forEach(function(k){el.setAttribute(k,attrs[k]);});
-  return el;
-}
-function renderArcHero(){
-  var hero=document.getElementById('arcHero');
-  if(!hero)return;
+/* ---- stat row: tonight's numbers, set from the real week (round-4 layout) ---- */
+function renderStats(){
   var wc=weekCost();
-  var t=effTonight();
-  /* centre: tonight's dinner, copied from the dinner card (the one allowed repeat) */
-  var mealEl=document.getElementById('tonightMeal'), metaEl=document.getElementById('tonightMeta');
-  document.getElementById('arcMeal').textContent=mealEl?mealEl.textContent:'—';
-  document.getElementById('arcMeta').textContent=metaEl?metaEl.textContent:'';
-  /* arc: 7 dinner icons, Sunday first (same order as the This week strip) */
-  var order=[6,0,1,2,3,4,5];
-  var pos=(t.idx+1)%7; /* Sunday = 0 on the arc, Saturday = 6 */
-  var g=document.getElementById('arcIcons');
-  while(g.firstChild)g.removeChild(g.firstChild);
-  order.forEach(function(di,i){
-    var p=arcPoint(i/6);
-    var d=S.week[di]||{};
-    var r=d.dinner?recipeById(d.dinner):null;
-    var letter=r?r.name.charAt(0).toUpperCase():(d.eatOut?'E':(d.leftovers?'L':'—'));
-    var grp=svgEl('g',{class:'arc-ic'+(i===pos?' today':'')});
-    if(i===pos)grp.appendChild(svgEl('circle',{class:'ring',cx:p.x,cy:p.y,r:19}));
-    grp.appendChild(svgEl('circle',{cx:p.x,cy:p.y,r:15}));
-    var tx=svgEl('text',{x:p.x,y:p.y});
-    tx.textContent=letter;
-    grp.appendChild(tx);
-    g.appendChild(grp);
-  });
-  /* sun rides just above the arc at today's position */
-  var sp=arcPoint(pos/6);
-  var sun=document.getElementById('arcSun'), halo=document.getElementById('arcHalo');
-  if(sun){sun.setAttribute('cx',sp.x.toFixed(1));sun.setAttribute('cy',(sp.y-34).toFixed(1));}
-  if(halo){halo.setAttribute('cx',sp.x.toFixed(1));halo.setAttribute('cy',(sp.y-34).toFixed(1));}
-  /* budget card: real numbers only — left = budget minus spent */
   var left=S.budget-wc.total;
-  var leftEl=document.getElementById('arcBudgetLeft');
-  leftEl.textContent=money(left)+' left';
-  leftEl.classList.toggle('warn',left<0);
-  document.getElementById('arcBudgetSub').textContent='of '+money(S.budget)+' grocery budget';
-  var pct=S.budget>0?Math.min(100,wc.total/S.budget*100):(wc.total>0?100:0);
-  document.getElementById('arcBudgetBar').style.width=pct.toFixed(0)+'%';
-  /* freezer card: real Use it first count */
-  document.getElementById('arcFreezer').textContent=String((S.kitchen||[]).length);
-  /* status line: honest planned count, never a 7/7 claim that is not true */
-  var st=document.getElementById('arcStatus');
-  if(wc.count===7)st.textContent="You're all set · 7 of 7 dinners planned · Week ends Saturday";
-  else st.textContent=wc.count+' of 7 dinners planned · '+(7-wc.count)+' dinner'+((7-wc.count)===1?'':'s')+' to plan';
-  document.getElementById('arcWeekBtn').onclick=function(){show('week');};
+  var hero=document.getElementById('stWeekCost');
+  if(hero)hero.textContent=money(wc.total);
+  var sub=document.getElementById('stWeekCostSub');
+  if(sub)sub.textContent=left>=0?('You have '+money(left)+' left in your budget'):('You are '+money(-left)+' over budget');
+  var tr=document.getElementById('stTrend');
+  if(tr){tr.textContent=left>=0?'Under budget':'Over budget';tr.classList.toggle('over',left<0);}
+  var pl=document.getElementById('stPlanned');
+  if(pl)pl.textContent=wc.count+' of 7';
+  var bg=document.getElementById('stBudget');
+  if(bg)bg.textContent=money(S.budget);
+  var ar=document.getElementById('statArrow');
+  if(ar)ar.onclick=function(){show('week');};
 }
 function renderWeek(){
   var tl=document.getElementById('themeList');
