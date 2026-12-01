@@ -12,6 +12,7 @@
     --btn:#466B31; --btnDeep:#3A5A29; --leaf:#466B31;
     --deep:#3A5A29; --deep2:#2E4A24; --panel:#E3EAD6; --panelInk:#2E4A24; --panelMut:#566050; --amber:#b97f10;
     --bad:#c0392b; --r:22px; --nav:rgba(245,246,245,0.94);
+    --arcbg:#FBF3DF; --arcfoot:#DDE8CC; --arcgold:#E9A94B;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -53,7 +54,7 @@
   input:focus,select:focus,textarea:focus{outline:2px solid var(--acc); outline-offset:0; border-color:transparent}
   textarea{min-height:90px; resize:vertical}
   label.lbl{display:block; font-size:12px; font-weight:700; color:var(--mut); margin:12px 0 6px; text-transform:uppercase; letter-spacing:1px}
-  /* hero — tonight's dinner is a white card */
+  /* hero — tonight's dinner is a white card; the stat row keeps the one dark card */
   .hero{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; margin-bottom:20px; position:relative; color:var(--ink); box-shadow:0 1px 2px rgba(35,42,31,0.04)}
   .hero .lab{font-size:12.5px; font-weight:800; letter-spacing:1.6px; color:var(--acc); text-transform:uppercase}
   .hero .meal{font-size:36px; font-weight:700; letter-spacing:-.5px; line-height:1.12; margin:4px 0 2px; color:var(--ink)}
@@ -62,20 +63,40 @@
   .notice{background:#fdf3dc;border:1px solid var(--amber);border-radius:12px;padding:12px 14px;color:#5b4305; position:relative}
   .demobanner{background:var(--acc); color:var(--accInk); font-weight:800; text-align:center; padding:10px 12px; border-radius:12px; margin-bottom:12px; font-size:14px}
   .flag{background:#fdeceb;border:1px solid #e8a49b;border-radius:12px;padding:10px 13px;color:#7a2318;font-size:13.5px}
-  /* stat row — tonight's numbers at a glance (round-4 layout) */
-  .stats{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:20px; margin-bottom:20px}
-  .stat{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:0 1px 2px rgba(35,42,31,0.04); position:relative}
-  .stat.hero-stat{background:var(--accSoft)}
-  .stat-lab{font-size:16px; font-weight:600; color:var(--mut)}
-  .stat-num{font-size:48px; font-weight:800; letter-spacing:-1px; line-height:1.05; margin-top:4px; font-variant-numeric:tabular-nums}
-  .hero-stat .stat-num{color:var(--panelInk)}
-  .stat-sub{font-size:14px; color:var(--mut); margin-top:6px}
-  .hero-stat .stat-sub{color:var(--panelMut)}
-  .trend{display:inline-block; margin-top:10px; font-size:12.5px; font-weight:700; background:var(--card); border:1px solid var(--line); color:var(--acc); border-radius:999px; padding:4px 10px}
-  .trend.over{color:var(--bad)}
-  .stat-arrow{position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; background:var(--card); border:1px solid var(--line); color:var(--acc); font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer}
+  /* week arc hero — tonight's dinner under the week's arc */
+  .arc-hero{background:var(--arcbg); border:1px solid var(--line); border-radius:24px; margin-bottom:20px; overflow:hidden; box-shadow:0 1px 2px rgba(35,42,31,0.04)}
+  .arc-scene{position:relative}
+  .arc-svg{display:block; width:100%; height:auto}
+  .arc-cloud{fill:#FFFFFF; opacity:.92}
+  .arc-path{fill:none; stroke:var(--arcgold); stroke-width:3; stroke-linecap:round}
+  .arc-hill{fill:var(--arcfoot)}
+  .arc-halo{fill:var(--arcgold); opacity:.25}
+  .arc-sun{fill:var(--arcgold)}
+  .arc-ic circle{fill:var(--card); stroke:#D8DCD4; stroke-width:1.5}
+  .arc-ic text{fill:var(--ink); font-size:12px; font-weight:800; text-anchor:middle; dominant-baseline:central}
+  .arc-ic.today circle{stroke:var(--acc); stroke-width:2.5}
+  .arc-ic .ring{fill:none; stroke:var(--acc); opacity:.35; stroke-width:1.5}
+  .arc-ends{position:absolute; left:0; right:0; bottom:2px; display:flex; justify-content:space-between; padding:0 12px; font-size:11px; font-weight:700; color:var(--mut); pointer-events:none}
+  .arc-centre{position:absolute; left:0; right:0; bottom:26px; text-align:center; padding:0 16px; pointer-events:none}
+  .arc-centre .arc-lab{font-size:12.5px; font-weight:800; letter-spacing:1.6px; color:var(--acc); text-transform:uppercase}
+  .arc-centre .arc-meal{font-size:32px; font-weight:700; letter-spacing:-.5px; line-height:1.12; margin:4px 0 2px; color:var(--ink)}
+  .arc-centre .arc-meta{color:var(--mut); font-size:14.5px}
+  .arc-centre .arc-meta b{color:var(--ink)}
+  .arc-foot{display:flex; gap:12px; align-items:stretch; background:var(--arcfoot); padding:16px; flex-wrap:wrap}
+  .arc-mini{flex:1; min-width:150px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+  .arc-mini-k{font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--mut)}
+  .arc-mini-v{font-size:24px; font-weight:800; margin-top:2px; font-variant-numeric:tabular-nums}
+  .arc-mini-v.warn{color:var(--bad)}
+  .arc-mini-s{font-size:12.5px; color:var(--mut); margin-top:2px}
+  .arc-bar{height:8px; background:var(--card2); border-radius:999px; margin-top:8px; overflow:hidden}
+  .arc-bar span{display:block; height:100%; background:var(--acc); border-radius:999px}
+  .arc-status{flex:1.2; min-width:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; padding:4px 6px}
+  .arc-status .arc-st{font-weight:700; font-size:14.5px; color:var(--ink)}
   @media (max-width:640px){
-    .stats{grid-template-columns:1fr}
+    .arc-centre{position:static; padding:12px 16px 14px}
+    .arc-centre .arc-meal{font-size:24px}
+    .arc-foot{flex-direction:column}
+    .arc-status{order:3}
   }
   /* chips + tags */
   .chip{display:inline-block;background:#E3EAD6;color:var(--deep);font-size:11.5px;font-weight:700;padding:3px 10px;border:1px solid #C8D6B4;border-radius:999px;margin:2px 4px 2px 0; min-height:22px; line-height:1.3}
@@ -317,8 +338,10 @@
     --btn:#466B31; --btnDeep:#3A5A29; --leaf:#7CB368;
     --deep:#A8D49A; --deep2:#7CB368; --panel:#12291B; --panelInk:#EAF5EC; --panelMut:#B9C9B4; --amber:#e0a83c;
     --bad:#ff8a7a; --nav:rgba(16,26,19,0.94);
+    --arcbg:#1E2F23; --arcfoot:#223A28;
     color-scheme:dark;
   }
+  body.dark .arc-cloud{fill:#2A4636; opacity:.55}
   body.dark .side button.nav.on{color:#f1ebe4}
   body.dark .brand{color:#f1ebe4}
   body.dark .chip{background:#223A28;color:#A8D49A;border-color:#2A5238}
@@ -329,13 +352,218 @@
   body.dark .flag{background:#3a1d18; border-color:#6b322a; color:#ffb3a6}
   /* hover lift — desktop pointers only, so nothing sticks on touch */
   @media (hover:hover){
-    .card,.hero,.stat,.daycard,.member{transition:transform .15s ease, box-shadow .15s ease}
-    .card:hover,.hero:hover,.stat:hover,.daycard:hover,.member:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(70,107,49,0.10)}
+    .card,.hero,.arc-hero,.daycard,.member{transition:transform .15s ease, box-shadow .15s ease}
+    .card:hover,.hero:hover,.arc-hero:hover,.daycard:hover,.member:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(70,107,49,0.10)}
   }
   /* reduced motion: everything instant */
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; transition-delay:0ms !important; scroll-behavior:auto !important}
   }
+
+  /* Premium Tonight dashboard — scoped to this view; original design tokens retained. */
+  #view-tonight{--dash-gap:18px;--dash-hero:#314C29;--dash-hero-ink:#fffdf5;--dash-hero-muted:#e0ead6}
+  body.dark #view-tonight{--dash-hero:#263f2c;--dash-hero-ink:#f8f7ed;--dash-hero-muted:#cfdfc8}
+  #view-tonight .dash-mobile-title{margin:6px 0 18px;padding:0 3px}
+  #view-tonight .dash-mobile-title h2{font-size:30px;letter-spacing:-1px;margin:4px 0}
+  #view-tonight .dash-mobile-title p{margin:0}
+  #view-tonight .dash-eyebrow{font-size:.72em;font-weight:800;letter-spacing:1.55px;color:var(--acc);text-transform:uppercase}
+  #view-tonight .dash-top{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--dash-gap);margin-bottom:var(--dash-gap)}
+  #view-tonight .dash-top>section{margin:0;min-width:0}
+  #view-tonight .dash-lower{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--dash-gap)}
+  #view-tonight .dash-lower>div{display:flex;flex-direction:column;gap:var(--dash-gap);min-width:0}
+  #view-tonight .dash-lower .card{margin:0;min-width:0}
+  #view-tonight .card,#view-tonight .arc-hero{border-color:var(--line);border-radius:22px;box-shadow:0 3px 14px rgba(35,42,31,.045)}
+  #view-tonight .card{padding:22px}
+  #view-tonight .card h3{font-size:1.18em;font-weight:750;letter-spacing:-.3px}
+  #view-tonight .card .sub{line-height:1.5;margin-bottom:12px}
+  #view-tonight .hero{background:var(--dash-hero);color:var(--dash-hero-ink);border:1px solid rgba(128,158,109,.35);border-radius:24px;padding:25px;box-shadow:0 8px 24px rgba(35,66,29,.15);display:flex;flex-direction:column;isolation:isolate}
+  #view-tonight .hero:before{content:'';position:absolute;z-index:-1;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 100% 0,rgba(187,211,149,.19),transparent 62%),repeating-radial-gradient(circle at 108% -18%,transparent 0 39px,rgba(228,240,210,.055) 40px 41px,transparent 42px 74px);pointer-events:none}
+  #view-tonight .dash-hero-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--dash-hero-muted);font-size:.74em;font-weight:800;letter-spacing:1.45px;margin-bottom:20px}
+  #view-tonight .dash-hero-tag{border:1px solid #a5bf8b70;border-radius:999px;padding:5px 11px;font-weight:700;letter-spacing:0;color:#f3f6e9;background:#a6bd8330}
+  #view-tonight .hero .dinner-top{align-items:flex-start;gap:15px}
+  #view-tonight .hero .meal-tile{width:56px;height:56px;background:#e3ead6;color:#36562a;border-radius:16px}
+  #view-tonight .hero .meal-tile.blue{background:#dde7f2;color:#3a5a8c}
+  #view-tonight .hero .meal-tile.peach{background:#f5ebca;color:#8a5a12}
+  #view-tonight .hero .lab{color:var(--dash-hero-muted);font-size:.74em;letter-spacing:1px}
+  #view-tonight .hero .meal{font-size:clamp(25px,2.6vw,40px);line-height:1.12;color:var(--dash-hero-ink);letter-spacing:-1px;overflow-wrap:anywhere;margin:6px 0 9px}
+  #view-tonight .hero .say{color:var(--dash-hero-muted);font-size:.95em;margin:0;line-height:1.5}
+  #view-tonight .hero .say b,#view-tonight .hero .tomorrow b{color:var(--dash-hero-ink)}
+  #view-tonight .hero .who-row{margin:20px 0 4px;gap:7px}
+  #view-tonight .hero .who-lab{color:var(--dash-hero-muted);letter-spacing:.8px}
+  #view-tonight .hero .av2.on{border-color:#dce9c7}
+  #view-tonight .hero .btn{background:#e6edda;color:#294522;font-weight:750;border:1px solid transparent;height:44px;padding:0 17px}
+  #view-tonight .hero .btn.ghost,#view-tonight .hero .iconbtn{background:#ffffff0c;color:#f3f5e9;border:1px solid #c5d5b57a}
+  #view-tonight .hero .iconbtn{height:44px;width:44px}
+  #view-tonight .hero .tomorrow{color:var(--dash-hero-muted);border-color:#c5d5b550;padding-top:16px;margin-top:auto}
+  #view-tonight .hero>.row{margin-bottom:18px}
+  #view-tonight .arc-hero{background:var(--card);padding:20px;display:flex;flex-direction:column;overflow:visible}
+  #view-tonight .dash-arc-head h3{margin:3px 0 8px;font-size:1.25em;font-weight:750;letter-spacing:-.4px}
+  #view-tonight .arc-scene{border-radius:14px;background:var(--arcbg);overflow:hidden;margin-bottom:12px}
+  #view-tonight .arc-svg{width:100%;height:118px;display:block}
+  #view-tonight .arc-cloud{opacity:.55}
+  #view-tonight .arc-ends{font-size:.67em;padding:0 10px;bottom:5px;gap:4px}
+  #view-tonight .arc-centre[hidden]{display:none}
+  #view-tonight .arc-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;background:transparent;padding:0;margin-top:auto}
+  #view-tonight .arc-mini{background:var(--card2);border:1px solid var(--line);padding:12px;min-width:0;border-radius:14px}
+  #view-tonight .arc-mini-k{font-size:.68em;letter-spacing:.8px}
+  #view-tonight .arc-mini-v{font-size:1.45em;line-height:1.2;overflow-wrap:anywhere;margin:6px 0 3px}
+  #view-tonight .arc-mini-s{font-size:.76em;overflow-wrap:anywhere}
+  #view-tonight .arc-bar{background:var(--line);height:6px}
+  #view-tonight .arc-status{grid-column:1/-1;grid-row:2;min-width:0;flex-direction:row;justify-content:space-between;text-align:left;gap:10px;padding:3px 0 0}
+  #view-tonight .arc-status .arc-st{font-size:.79em;font-weight:650}
+  #view-tonight .arc-status .btn{flex-shrink:0;font-size:.79em;height:34px;padding:0 12px}
+  #view-tonight .weekstrip{gap:5px;margin-top:14px;align-items:stretch}
+  #view-tonight .wday{background:var(--card2);border:1px solid var(--line);min-width:0;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:90px}
+  #view-tonight .wday.today{background:var(--accSoft);border-color:var(--acc)}
+  #view-tonight .wday .wd{font-size:.74em}
+  #view-tonight .wday.today .wd{color:var(--deep);font-weight:800}
+  #view-tonight .wday .wtile{width:28px;height:28px;margin:0;background:var(--card);border-radius:9px;font-size:.9em;color:var(--deep)}
+  #view-tonight .dash-daymeal{font-size:.68em;font-weight:650;line-height:1.25;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #view-tonight .easy-row{padding:12px 0}
+  #view-tonight .easy-row:hover,#view-tonight .wday:hover{background:var(--accSoft)}
+  #view-tonight .dash-shop-progress{height:7px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:15px}
+  #view-tonight .dash-shop-progress span{display:block;background:var(--acc);height:100%;width:0;transition:width .2s;border-radius:99px}
+  #view-tonight .going-tile{border:1px solid var(--line);padding:13px}
+  #view-tonight .going-tile .gv{color:var(--deep);font-size:1.8em}
+  #view-tonight .going-tile .gk{font-size:.7em}
+  #view-tonight #reqText,#view-tonight #reqFrom{min-width:0;width:0;flex-basis:85px!important}
+  #view-tonight .dash-jar-body{display:flex;align-items:center;justify-content:center;gap:18px;background:var(--card2);padding:16px;border-radius:16px;margin:12px 0}
+  #view-tonight .jarface{font-size:48px;flex:none}
+  #view-tonight button:focus-visible,#view-tonight [tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  #view-tonight .hero button:focus-visible{outline-color:#e3ead6}
+  body.dark #view-tonight .btn.ghost:not(.hero .btn),body.dark #view-tonight .qa button,body.dark #view-tonight .linklike{color:var(--acc);border-color:var(--acc)}
+  @media(min-width:960px){
+    body:not(.force-mobile) #view-tonight .dash-mobile-title{display:none}
+    body:not(.force-mobile) #view-tonight .dash-top,body:not(.force-mobile) #view-tonight .dash-lower{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+    body:not(.force-mobile) #view-tonight .hero{padding:27px}
+    body:not(.force-mobile) #view-tonight .arc-hero{padding:20px}
+    body:not(.force-mobile) #view-tonight .dash-top .hero{min-height:326px}
+  }
+  @media(max-width:959px){
+    #view-tonight .dash-lower>div{display:contents}
+    #view-tonight #shopSumCard{order:-3}#view-tonight #dashWeekCard{order:-2}#view-tonight #easyCard{order:-1}
+    #view-tonight #dashWhoCard{order:1}#view-tonight #plansCard{order:2}#view-tonight #jarCard{order:3}#view-tonight #reqCard{order:4}#view-tonight #goingCard{order:5}
+  }
+  @media(max-width:480px){
+    #view-tonight{--dash-gap:14px}
+    #view-tonight .card,#view-tonight .arc-hero{padding:16px}
+    #view-tonight .hero{padding:19px}
+    #view-tonight .hero .meal-tile{width:43px;height:43px;border-radius:12px}
+    #view-tonight .hero .meal-tile svg{width:25px;height:25px}
+    #view-tonight .hero .dinner-top{gap:10px}
+    #view-tonight .hero .meal{font-size:28px}
+    #view-tonight .hero .btn{padding:0 12px;font-size:14px}
+    #view-tonight .arc-status{flex-wrap:wrap}
+    #view-tonight .wday{min-height:82px;padding:7px 2px}
+    #view-tonight .dash-daymeal{font-size:10px}
+  }
+
+
+  /* Final responsive and contrast polish. */
+  [data-dark-toggle] .ic-sun{display:none}
+  body.dark [data-dark-toggle] .ic-sun{display:block}
+  body.dark [data-dark-toggle] .ic-moon{display:none}
+  #view-tonight .arc-ends{position:static;padding:0 10px 7px;line-height:1.3}
+  body.dark #view-tonight .tile-ic:not(.peach):not(.blue):not(.pink){color:var(--acc)}
+  body.dark:has(#view-tonight.on) #titleFill{color:var(--acc);border-color:var(--acc)}
+  @media(max-width:480px), (min-width:960px) and (max-width:1200px){
+    #view-tonight .weekstrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+    #view-tonight .wday{min-height:90px;padding:8px 4px}
+    #view-tonight .dash-daymeal{font-size:11px;line-height:1.3}
+  }
+
+
+  /* Kitchen story — editorial, offline, original vector artwork. */
+  #view-tonight .dash-top{grid-template-columns:minmax(0,1fr)!important}
+  #view-tonight .dash-lower .hero{margin:0}
+  #view-tonight #arcHero.kitchen-story{--ks-ink:#284638;--ks-muted:#566357;--ks-paper:#fffdf7;--ks-edge:#dcded0;--ks-green:#3c624b;--ks-sage:#dbe7d4;--ks-clay:#a95c43;--ks-track:#d9dfd2;position:relative;isolation:isolate;overflow:hidden;padding:0;border:1px solid #dedfd1;border-radius:26px;background:#fffaf0;box-shadow:0 8px 30px #32452b0d;color:var(--ks-ink)}
+  body.dark #view-tonight #arcHero.kitchen-story{--ks-ink:#f4eedf;--ks-muted:#c2cfbe;--ks-paper:#26382e;--ks-edge:#425749;--ks-green:#a9d0a6;--ks-sage:#354e3e;--ks-clay:#f2b89b;--ks-track:#405548;background:#202f26;border-color:#425749}
+  .ks-main{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:295px;align-items:center;padding:30px 34px 22px;gap:16px;background:linear-gradient(110deg,#fcf6e9 0%,#faf4e8 46%,#ebefdf 100%)}
+  body.dark .ks-main{background:linear-gradient(110deg,#29392d,#253b2e 70%,#32483a)}
+  .ks-copy{position:relative;z-index:2;min-width:0}.ks-kicker{display:flex;align-items:center;gap:8px;color:var(--ks-green);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.ks-kicker svg{width:19px;height:19px}.ks-date{font-size:12px;font-weight:600;color:var(--ks-muted);margin:12px 0 7px}.ks-heading{font:500 clamp(30px,3.7vw,55px)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-1.4px;color:var(--ks-ink);margin:0 0 11px;overflow-wrap:anywhere}.ks-meta{font-size:14px;color:var(--ks-muted);margin:0 0 20px;line-height:1.55}.ks-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.ks-main #plateRecipe{background:#365c45;color:#fff;height:44px;padding:0 19px;font-size:14px;box-shadow:0 3px 8px #2d493522}.ks-main #plateRecipe:hover{background:#284936;transform:translateY(-1px)}.ks-actions .ks-text-btn{border:0;background:none;color:var(--ks-green);font:inherit;font-weight:700;font-size:13px;padding:10px 3px}.ks-art{position:relative;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;max-height:300px}.ks-art svg{display:block;width:100%;height:100%;max-height:292px;overflow:visible}.ks-art .ks-steam{stroke:#fcf7ea;stroke-width:5;stroke-linecap:round;fill:none;opacity:.77;stroke-dasharray:80;animation:ksSteam 3.2s ease-in-out 3 both}.ks-art .ks-steam:nth-child(2){animation-delay:.28s}.ks-art .ks-steam:nth-child(3){animation-delay:.56s}@keyframes ksSteam{0%{stroke-dashoffset:80;opacity:0;transform:translateY(6px)}30%{opacity:.85}70%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:0;opacity:.65;transform:translateY(-5px)}}.ks-art .ks-spark{transform-box:fill-box;transform-origin:center;animation:ksSpark 1.8s ease-out 2 both}@keyframes ksSpark{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+  .ks-week{padding:19px 28px 20px;background:var(--ks-paper);border-top:1px solid var(--ks-edge)}.ks-week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.ks-week-title{font-size:15px;font-weight:750;color:var(--ks-ink)}.ks-week-title small{display:block;font-weight:500;font-size:12px;color:var(--ks-muted);margin-top:3px}.ks-week-progress{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:750;color:var(--ks-green);white-space:nowrap}.ks-progress-track{width:75px;height:6px;border-radius:12px;background:var(--ks-track);overflow:hidden}.ks-progress-track span{display:block;height:100%;background:var(--ks-green);border-radius:12px;transition:width .65s cubic-bezier(.22,.7,.3,1)}
+  .ks-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;position:relative}.ks-day{position:relative;min-width:0;min-height:85px;text-align:left;display:flex;flex-direction:column;gap:6px;border:1px solid var(--ks-edge);border-radius:12px;background:transparent;color:var(--ks-muted);padding:9px 9px 8px;font:inherit;transition:background .2s,border-color .2s,transform .2s}.ks-day:hover{background:var(--ks-sage);border-color:var(--ks-green);transform:translateY(-2px)}.ks-day.is-today{background:var(--ks-sage);border-color:var(--ks-green);box-shadow:inset 0 2px 0 var(--ks-green)}.ks-day-head{display:flex;justify-content:space-between;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--ks-green)}.ks-day-state{width:18px;height:18px;display:grid;place-items:center;border:1px dashed var(--ks-edge);border-radius:50%;font-size:13px;color:var(--ks-muted);flex:none}.ks-day.is-planned .ks-day-state{background:var(--ks-sage);border:1px solid transparent;color:var(--ks-green)}.ks-day.is-today.is-planned .ks-day-state{background:#365c45;color:#fff}.ks-day-name{font-size:12px;font-weight:650;color:var(--ks-ink);line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ks-day:not(.is-planned) .ks-day-name{font-weight:500;color:var(--ks-muted)}
+  #view-tonight .ks-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:16px;background:var(--ks-sage);padding:14px 28px;margin:0;border-top:1px solid var(--ks-edge);color:var(--ks-ink)}.ks-stat{display:flex;align-items:center;gap:10px;min-width:0}.ks-stat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--ks-paper);color:var(--ks-green);flex:none}.ks-stat-icon svg{width:21px;height:21px}.ks-stat-text{min-width:0}.ks-stat-text strong{display:block;font-size:17px;line-height:1.15;color:var(--ks-ink);overflow-wrap:anywhere}.ks-stat-text strong.warn{color:var(--bad)}.ks-stat-text small{display:block;color:var(--ks-muted);font-size:11px;margin-top:4px;line-height:1.3}.ks-stat-text .arc-bar{max-width:115px;margin-top:5px;background:var(--ks-track)}.ks-stat-text .arc-bar span{background:var(--ks-green);transition:width .6s ease}.ks-foot #arcWeekBtn{height:38px;border:1px solid var(--ks-edge);background:var(--ks-paper);color:var(--ks-green);font-size:12px;white-space:nowrap;padding:0 13px}
+  #view-tonight .dash-lower #tonightHero{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 14px #232a1f0b;--dash-hero-ink:var(--ink);--dash-hero-muted:var(--mut)}#view-tonight .dash-lower #tonightHero:before{display:none}#view-tonight .dash-lower #tonightHero .dash-hero-tag{color:var(--deep);background:var(--accSoft);border-color:var(--line)}#view-tonight .dash-lower #tonightHero .btn{background:var(--btn);color:white}#view-tonight .dash-lower #tonightHero .btn.ghost,#view-tonight .dash-lower #tonightHero .iconbtn{background:var(--card);color:var(--deep);border-color:var(--line)}#view-tonight .dash-lower #tonightHero .av2.on{border-color:var(--acc)}#view-tonight .dash-lower #tonightHero .tomorrow{border-color:var(--line)}
+  @media(max-width:1100px) and (min-width:960px){.ks-main{padding:24px}.ks-week{padding:16px}.ks-day{padding:7px 5px}.ks-foot{gap:10px!important;padding:14px 16px!important}}
+  @media(max-width:680px){.ks-main{grid-template-columns:1fr;gap:0;padding:21px 20px 6px;min-height:0}.ks-heading{font-size:36px}.ks-art{height:180px;max-height:180px;justify-self:center;width:min(100%,330px);margin-top:4px}.ks-meta{margin-bottom:14px}.ks-week{padding:16px 14px}.ks-week-head{gap:6px}.ks-progress-track{width:38px}.ks-days{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ks-day{min-height:72px;padding:7px 6px}.ks-day-name{font-size:11px}#view-tonight .ks-foot{grid-template-columns:1fr 1fr;gap:12px;padding:14px}.ks-foot #arcWeekBtn{grid-column:1/-1}.ks-stat-icon{width:30px;height:30px}.ks-stat{gap:6px}.ks-stat-text strong{font-size:15px}.ks-stat-text small{font-size:10px}}
+  @media(prefers-reduced-motion:reduce){.ks-art .ks-steam,.ks-art .ks-spark{animation:none!important;opacity:.8;stroke-dashoffset:0}.ks-day,.ks-progress-track span{transition:none!important}}
+
+  /* Unified Forest edition: use the original application tokens in every state. */
+  #view-tonight #arcHero.kitchen-story,
+  body.dark #view-tonight #arcHero.kitchen-story{
+    --ks-ink:var(--ink);--ks-muted:var(--mut);--ks-paper:var(--card);--ks-edge:var(--line);
+    --ks-green:var(--deep);--ks-sage:var(--accSoft);--ks-track:var(--line);
+    background:var(--card);border-color:var(--line);border-radius:24px;box-shadow:0 6px 24px #232a1f09;
+  }
+  #view-tonight .ks-main{background:linear-gradient(115deg,var(--card) 0%,var(--card) 38%,var(--card2) 75%,var(--accSoft) 100%);min-height:270px;gap:20px;padding:28px 30px 25px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .ks-copy .ks-kicker{color:var(--deep);font-size:11px;letter-spacing:1.65px;gap:7px}
+  .ks-copy .ks-date{font-size:13px;font-weight:600;margin:15px 0 8px}
+  #view-tonight .ks-copy .ks-heading{font-family:inherit;font-size:clamp(29px,3.1vw,46px);font-weight:750;line-height:1.1;letter-spacing:-1.5px;margin:0 0 13px;color:var(--ink)}
+  .ks-copy .ks-meta{font-size:14px;margin-bottom:22px}
+  #view-tonight .ks-main #plateRecipe{background:var(--btn);color:var(--accInk);box-shadow:none;height:44px;font-size:14px}
+  #view-tonight .ks-main #plateRecipe:hover{background:var(--btnDeep)}
+  #view-tonight .ks-text-btn{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--deep);height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center}
+  #view-tonight .ks-art{max-height:260px}
+  #view-tonight .ks-art svg{max-height:260px;overflow:visible}
+  .ks-art .scene-arch{fill:var(--accSoft)}.ks-art .scene-edge{stroke:var(--card);opacity:.9}
+  .ks-art .scene-counter{fill:var(--deep);opacity:.075}
+  .ks-art .scene-sun{fill:#e9a94b;opacity:.38}
+  .ks-art .ks-steam{stroke:var(--deep);stroke-width:2.6;stroke-dasharray:none;stroke-dashoffset:0;opacity:.27;animation:forestSteam 3.4s ease-in-out 3;transform-box:fill-box;transform-origin:center}
+  .ks-art .ks-steam:nth-child(2){animation-delay:.22s}.ks-art .ks-steam:nth-child(3){animation-delay:.45s}
+  @keyframes forestSteam{0%,100%{opacity:.27;transform:translateY(0)}50%{opacity:.48;transform:translateY(-5px)}}
+  .ks-art .scene-pot{transform-box:fill-box;transform-origin:50% 85%;animation:forestSettle .75s cubic-bezier(.22,.7,.25,1) both}
+  @keyframes forestSettle{from{transform:translateY(6px);opacity:.65}to{transform:translateY(0);opacity:1}}
+  #view-tonight .ks-week{padding:19px 24px 20px;background:var(--card)}
+  #view-tonight .ks-week-title{font-size:16px;font-weight:750;letter-spacing:-.15px}
+  #view-tonight .ks-week-title small{font-size:12px;margin-top:4px}
+  #view-tonight .ks-progress-track{width:88px;background:var(--card2);border:1px solid var(--line);height:8px}
+  #view-tonight .ks-progress-track span{background:var(--acc)}
+  #view-tonight .ks-days{gap:8px}
+  #view-tonight .ks-day{background:var(--card2);border-color:var(--line);min-height:94px;border-radius:13px;padding:10px;gap:8px}
+  #view-tonight .ks-day.is-today{background:var(--accSoft);border-color:var(--acc);box-shadow:inset 0 2px 0 var(--acc)}
+  #view-tonight .ks-day-head{font-size:11px;letter-spacing:.15px;line-height:1.35}
+  #view-tonight .ks-day-name{font-size:12px;font-weight:650;line-height:1.4}
+  #view-tonight .ks-day-state{background:var(--card);border-color:var(--line);color:var(--deep)}
+  #view-tonight .ks-day.is-today .ks-day-state{background:var(--btn);color:#fff;border-color:transparent}
+  #view-tonight .ks-foot{background:var(--card2);padding:16px 24px;gap:12px}
+  #view-tonight .ks-stat-icon{background:var(--accSoft);border:1px solid var(--line);color:var(--deep);width:42px;height:42px;border-radius:12px}
+  #view-tonight .ks-stat-text strong{font-size:18px;font-weight:750;color:var(--ink)}
+  #view-tonight .ks-stat-text strong.warn{color:var(--bad)}
+  #view-tonight .ks-stat-text small{font-size:12px}
+  #view-tonight .ks-foot #arcWeekBtn{background:var(--card);color:var(--deep);border-color:var(--line);height:42px;padding:0 15px;font-size:13px}
+  body.dark .btn.ghost,body.dark .linklike,body.dark .qa button{color:var(--deep);border-color:var(--line)}
+  body.dark .qa button.on{background:var(--btn);color:#fff;border-color:var(--acc)}
+  body.dark .tile-ic:not(.peach):not(.blue):not(.pink),body.dark .meal-tile:not(.peach):not(.blue){color:var(--deep)}
+  /* Shared motion: short, bounded, purposeful. No continuous floating cards. */
+  @keyframes forestView{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes forestCard{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes forestPop{from{opacity:.55;transform:translateY(3px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes forestCheck{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+  .view.on{animation:forestView .28s cubic-bezier(.22,.7,.25,1) both}
+  .view.leaving{animation:viewOut .12s ease forwards}
+  .stagger{animation:forestCard .32s cubic-bezier(.22,.7,.25,1) backwards;animation-delay:var(--d,0ms)}
+  .btn,.iconbtn,.qa button,.linklike,.slot,.wday,.ks-day,.trow,.easy-row,.side .nav,.rcard,.shoprow,.eatrow{transition:background-color .19s ease,border-color .19s ease,color .19s ease,box-shadow .19s ease,transform .16s ease}
+  .btn:active,.iconbtn:active,.qa button:active,.ks-day:active,.slot:active,.trow:active,.wday:active,.rcard:active{transform:scale(.98)}
+  .side .nav.on{background:var(--accSoft)}
+  .navind{transition:top .3s cubic-bezier(.2,.75,.25,1),opacity .18s ease}
+  input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+  input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px var(--accSoft)}
+  button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .shoprow input[type=checkbox]:checked,.eatrow input[type=checkbox]:checked{animation:forestCheck .22s ease-out}
+  .shoprow .nm{transition:color .18s ease,opacity .18s ease}
+  .arc-bar span,.ks-progress-track span,#view-tonight .dash-shop-progress span{transition:width .5s cubic-bezier(.2,.7,.25,1)}
+  .sheet.open{animation:sheetUp .26s cubic-bezier(.2,.75,.25,1)}
+  .addmenu.open{animation:popIn .22s cubic-bezier(.2,.75,.25,1)}
+  .setup.open .card{animation:forestPop .28s ease-out}
+  .stat-motion{animation:forestPop .32s ease-out}
+  @media(hover:hover){.card:hover,.hero:hover,.arc-hero:hover,.daycard:hover,.member:hover{transform:none;box-shadow:0 5px 16px #232a1f0b}.ks-day:hover,.rcard:hover,.trow:hover{border-color:var(--acc);box-shadow:0 3px 10px #466b3110;transform:translateY(-1px)}}
+  @media(min-width:960px) and (max-width:1190px){#view-tonight .ks-main{padding:23px;gap:10px}#view-tonight .ks-days{grid-template-columns:repeat(4,minmax(0,1fr))}#view-tonight .ks-foot{gap:8px;padding:14px}#view-tonight .ks-stat-text strong{font-size:16px}}
+  @media(max-width:680px){#view-tonight .ks-main{grid-template-columns:1fr;padding:22px 18px 8px;min-height:0;gap:6px}#view-tonight .ks-copy .ks-heading{font-size:33px}#view-tonight .ks-art{height:172px;max-height:172px;width:min(100%,330px)}#view-tonight .ks-art svg{max-height:172px}#view-tonight .ks-week{padding:16px 12px}#view-tonight .ks-days{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#view-tonight .ks-day{padding:8px 6px;min-height:80px}#view-tonight .ks-day-name{font-size:11px}#view-tonight .ks-progress-track{width:36px}#view-tonight .ks-foot{padding:14px 12px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}#view-tonight .ks-stat-icon{width:32px;height:32px}#view-tonight .ks-stat-text strong{font-size:15px}#view-tonight .ks-stat-text small{font-size:11px}#view-tonight .ks-foot #arcWeekBtn{grid-column:1/-1;width:100%}}
+  @media(max-width:360px){#view-tonight .ks-days{grid-template-columns:repeat(3,minmax(0,1fr))}#view-tonight .ks-week-head{flex-wrap:wrap}#view-tonight .ks-copy .ks-heading{font-size:29px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ks-art .ks-steam{opacity:.3!important;transform:none!important}.ks-art .scene-pot{opacity:1!important;transform:none!important}}
+  @media print{*{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body class="t2">
@@ -383,7 +611,7 @@
   <div class="titlebar">
     <div>
       <h2 id="topTitle">Tonight</h2>
-      <div class="titlesub" id="topSub">Tonight's dinner, who's eating, and what it costs.</div>
+      <div class="titlesub" id="topSub">A calmer plan for dinner and the week ahead.</div>
     </div>
     <div class="titleacts">
       <button class="btn" id="titleAdd">＋ Add a recipe</button>
@@ -392,26 +620,53 @@
   </div>
 
   <div class="view on" id="view-tonight">
-    <div class="stats">
-      <div class="stat hero-stat">
-        <div class="stat-lab">Dinners this week</div>
-        <div class="stat-num" id="stWeekCost">—</div>
-        <div class="stat-sub" id="stWeekCostSub"></div>
-        <span class="trend" id="stTrend"></span>
-        <button class="stat-arrow" id="statArrow" type="button" aria-label="View week plan">↗</button>
-      </div>
-      <div class="stat">
-        <div class="stat-lab">Planned dinners</div>
-        <div class="stat-num" id="stPlanned">—</div>
-      </div>
-      <div class="stat">
-        <div class="stat-lab">Weekly budget</div>
-        <div class="stat-num" id="stBudget">—</div>
-      </div>
+    <div class="dash-mobile-title"><span class="dash-eyebrow">YOUR KITCHEN, SIMPLIFIED</span><h2>Tonight</h2><p class="mut">A calmer plan for dinner and the week ahead.</p></div>
+    <div class="dash-top">
+
+    <section class="arc-hero kitchen-story" id="arcHero" aria-label="Tonight's kitchen and weekly dinner plan">
+      <div class="ks-main"><div class="ks-copy"><div class="ks-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10M12 13C5 13 4 9 4 5c5 0 8 2 8 8Zm0-3c0-5 3-7 8-7 0 5-3 7-8 7Z"/></svg> Your kitchen, this week</div><div class="ks-date" id="plateDate"></div><h3 id="arcMeal" class="ks-heading">Tonight's dinner</h3><p id="arcMeta" class="ks-meta"></p><div class="ks-actions"><button class="btn" id="plateRecipe" type="button">View recipe →</button><button class="ks-text-btn" id="ksCook" type="button">Start cooking ↗</button></div></div><div class="ks-art"><svg viewBox="0 0 480 300" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="feBody" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#A3B991"/><stop offset=".31" stop-color="#718F5D"/><stop offset=".72" stop-color="#466B31"/><stop offset="1" stop-color="#2E4A24"/></linearGradient>
+ <linearGradient id="feLid" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#D5E0C4"/><stop offset=".5" stop-color="#91AB76"/><stop offset="1" stop-color="#466B31"/></linearGradient>
+ <linearGradient id="feMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#BFC3B1"/><stop offset=".45" stop-color="#F7F7EB"/><stop offset=".55" stop-color="#969D87"/><stop offset="1" stop-color="#555F4D"/></linearGradient>
+ <radialGradient id="feLight"><stop stop-color="#FDFDF8" stop-opacity=".86"/><stop offset="1" stop-color="#FDFDF8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="feShadow"><stop stop-color="#232A1F" stop-opacity=".25"/><stop offset="1" stop-color="#232A1F" stop-opacity="0"/></radialGradient>
+ <linearGradient id="feWood" x2="1" y2=".4"><stop stop-color="#C9B18A"/><stop offset=".5" stop-color="#A48A60"/><stop offset="1" stop-color="#826D4C"/></linearGradient>
+ <pattern id="feLinen" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2H8M2 0V8" stroke="#A5B397" stroke-opacity=".25" stroke-width=".7"/></pattern>
+</defs>
+<path class="scene-arch" d="M112 240V134a128 128 0 0 1 256 0v106Z"/>
+<path class="scene-edge" d="M123 233v-99a117 117 0 0 1 234 0v99" fill="none" stroke-width="2"/>
+<ellipse cx="199" cy="97" rx="121" ry="87" fill="url(#feLight)"/>
+<circle class="scene-sun" cx="313" cy="68" r="24"/>
+<path class="scene-counter" d="M31 239Q240 225 449 239v15Q240 281 31 255Z"/>
+<ellipse cx="242" cy="253" rx="205" ry="29" fill="url(#feShadow)"/>
+<path d="M64 223 173 207 214 254 103 280Z" fill="#DDE6CF" stroke="#BAC9AB" stroke-width=".7"/><path d="M64 223 173 207 214 254 103 280Z" fill="url(#feLinen)"/>
+<g fill="none" stroke="#567747" stroke-width="2.4" stroke-linecap="round"><path d="M88 247Q75 205 77 165M88 247Q100 205 115 181M88 247Q58 224 45 193"/></g>
+<g fill="#759461"><path d="M77 187Q52 183 55 166Q77 168 77 187M79 205Q100 195 95 181Q77 187 79 205M83 225Q62 220 62 203Q83 206 83 225M107 195Q130 181 130 197Q121 209 107 195M101 214Q83 199 94 190Q108 200 101 214M55 212Q36 209 32 194Q51 193 55 212"/></g>
+<g transform="translate(382 161) rotate(28)"><path d="M0 0C-13 0-17 12-16 26q0 19 11 22l1 66q4 6 8 0l1-66q11-3 11-22C17 12 13 0 0 0Z" fill="url(#feWood)"/><path d="M-6 9Q-13 25-7 37M-1 53v55" stroke="#E6D5B3" stroke-width="1.4" fill="none" opacity=".65"/></g>
+<g class="scene-pot">
+ <path d="M136 174h-24q-17 0-17 13t17 14h22m212-27h24q17 0 17 13t-17 14h-22" stroke="#3A5A29" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M110 176h24m214 0h24" stroke="#A8BC91" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M130 175h220l-11 59q-5 20-31 25H172q-26-5-31-25Z" fill="url(#feBody)" stroke="#36542B" stroke-width="1.8"/>
+ <path d="M145 192q3 34 19 52" fill="none" stroke="#E3EAD6" stroke-width="4" stroke-linecap="round" opacity=".72"/><path d="M156 190q3 20 8 29" fill="none" stroke="#E3EAD6" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+ <path d="M146 244q94 20 188 0" fill="none" stroke="#263F20" opacity=".48" stroke-width="2"/>
+ <ellipse cx="240" cy="176" rx="116" ry="19" fill="#2E4A24"/>
+ <path d="M121 172q14-34 119-34t119 34q-8 22-119 22t-119-22Z" fill="url(#feLid)" stroke="#466B31" stroke-width="1.5"/>
+ <path d="M132 169q39-21 95-23" fill="none" stroke="#F1F4E8" stroke-width="3.2" stroke-linecap="round" opacity=".88"/>
+ <path d="M123 177q117 28 234 0" fill="none" stroke="#C5D4B4" stroke-width="1.6" opacity=".8"/>
+ <ellipse cx="240" cy="142" rx="25" ry="6.4" fill="#35532A" opacity=".9"/>
+ <path d="M222 136q0-8 7-8h22q7 0 7 8v5h-36Z" fill="url(#feMetal)" stroke="#6D775F" stroke-width="1"/><path d="M230 130h20" stroke="#FDFDF8" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+<g fill="none"><path class="ks-steam" d="M215 119q-14-12-1-26t-3-27"/><path class="ks-steam" d="M242 116q13-12 0-27t4-28"/><path class="ks-steam" d="M267 119q-10-11 3-24t-1-22"/></g>
+<g transform="translate(386 241)"><ellipse cx="0" cy="10" rx="25" ry="8" fill="url(#feShadow)"/><path d="M-19 2Q-20-13-6-16q14-5 25 8t-8 21q-19 6-30-11Z" fill="#C3C984" stroke="#8A9D59" stroke-width=".9"/><path d="M0-13q2-13 13-13Q13-15 0-13Z" fill="#5E8145"/><path d="M-13-5q-3 6 2 9" stroke="#EBEAC4" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+</svg></div></div>
+      <div class="ks-week"><div class="ks-week-head"><div class="ks-week-title">Your dinner week<small id="arcStatus">Plan one meal at a time.</small></div><div class="ks-week-progress"><span id="plateCount">0 of 7 planned</span><div class="ks-progress-track" aria-hidden="true"><span id="plateRing" style="width:0%"></span></div></div></div><div id="plateDays" class="ks-days"></div></div>
+      <div class="ks-foot"><div class="ks-stat"><span class="ks-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-2 10H6L4 9Zm4 0 4-5 4 5M9 13v3m6-3v3"/></svg></span><div class="ks-stat-text"><strong id="arcBudgetLeft">—</strong><small id="arcBudgetSub">Grocery budget</small><div class="arc-bar"><span id="arcBudgetBar" style="width:0%"></span></div></div></div><div class="ks-stat"><span class="ks-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 7.5l16 9M4 16.5l16-9M9 5l3 3 3-3M9 19l3-3 3 3"/></svg></span><div class="ks-stat-text"><strong id="arcFreezer">—</strong><small>Items to use first</small></div></div><button class="btn ghost small" id="arcWeekBtn" type="button">Open week plan →</button></div>
+    </section>
     </div>
-    <div class="tonight-grid">
-    <div class="tcol-main">
+    <div class="tonight-grid dash-lower">
+      <div class="tcol-main">
     <section class="hero" id="tonightHero">
+      <div class="dash-hero-kicker"><span>DINNER DETAILS</span><span class="dash-hero-tag">Tonight</span></div>
       <div class="dinner-top">
         <div class="meal-tile" id="tonightTile"></div>
         <div class="dinner-head">
@@ -434,14 +689,20 @@
           </span>
         </span>
       </div>
-      <div class="easy-h">Want something easier?</div>
-      <div id="easyOpts"></div>
       <div class="tomorrow" id="tomorrowLine"></div>
     </section>
-    <section class="card">
-      <h3>Who is eating?</h3>
-      <p class="sub">Tick who is at the table tonight. Notes on each person are checked against tonight's dinner.</p>
-      <div id="eatList"></div>
+    <section class="card" id="dashWeekCard">
+      <div class="row" style="justify-content:space-between; align-items:baseline">
+        <h3 style="margin:0">This week</h3>
+        <button class="linklike" id="weekStripCount">—</button>
+      </div>
+      <p class="sub" style="margin:7px 0 0">Select a day to open your meal plan.</p>
+      <div id="weekStrip" class="weekstrip"></div>
+    </section>
+    <section class="card dash-easy" id="easyCard">
+      <h3>Want something easier?</h3>
+      <p class="sub">Quick swaps and ready-to-use meals, all in one place.</p>
+      <div id="easyOpts"></div>
     </section>
     <section class="card" id="plansCard">
       <h3>Plans changed?</h3>
@@ -463,28 +724,27 @@
     <section class="card" id="jarCard">
       <h3>Meal Jar</h3>
       <p class="sub">Cannot decide? Shake the jar and let it pick tonight's dinner.</p>
-      <div class="jarface" id="jarFace">🫙</div>
-      <div style="text-align:center; font-weight:800; font-size:17px; min-height:26px" id="jarResult">Shake to see a pick</div>
+      <div class="dash-jar-body"><div class="jarface" id="jarFace">🫙</div>
+      <div style="text-align:center; font-weight:800; font-size:17px; min-height:26px" id="jarResult">Shake to see a pick</div></div>
       <div class="row" style="justify-content:center; margin-top:10px">
         <button class="btn" id="btnShake">Shake the jar</button>
         <button class="btn ghost" id="btnJarTonight" style="display:none">Use tonight</button>
       </div>
     </section>
-    <section class="card">
-      <div class="row" style="justify-content:space-between; align-items:baseline">
-        <h3 style="margin:0">This week</h3>
-        <button class="linklike" id="weekStripCount">—</button>
       </div>
-      <div id="weekStrip" class="weekstrip"></div>
-    </section>
-    </div>
-    <div class="tcol-side">
+      <div class="tcol-side">
     <section class="card" id="shopSumCard" style="cursor:pointer" tabindex="0">
       <div class="row">
         <span class="tile-ic peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1.2 10a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7L5 8.5z"/><path d="M8.5 8.5L12 4.5l3.5 4"/></svg></span>
         <div class="grow"><h3 style="margin:0">Shopping list</h3><p class="sub" id="shopSumCounts" style="margin:0">—</p></div>
         <span style="color:var(--mut); font-size:20px; font-weight:700">›</span>
       </div>
+      <div class="dash-shop-progress" role="progressbar" aria-label="Shopping progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="dashShopBar"></span></div>
+    </section>
+    <section class="card" id="dashWhoCard">
+      <h3>Who is eating?</h3>
+      <p class="sub">Tick who is at the table tonight. Notes on each person are checked against tonight's dinner.</p>
+      <div id="eatList"></div>
     </section>
     <section class="card" id="reqCard">
       <div class="row" style="justify-content:space-between; align-items:baseline">
@@ -503,7 +763,7 @@
       </div>
       <div class="going-grid" id="goingGrid"></div>
     </section>
-    </div>
+      </div>
     </div>
   </div>
 
@@ -1199,54 +1459,23 @@ function closeTonightMenu(){
 
 /* ---- motion: staggered entrances, count-up stats, gliding nav bar ---- */
 var leavingTimer=null;
+var motionView=null, motionSeen=new WeakSet();
 function staggerActive(){
-  var view=document.querySelector('.view.on');
-  if(!view)return;
-  var cards=view.querySelectorAll('.card, .hero, .stat, .daycard, .rcard, .member, .stepbig, .timerbox, .notice, .going-tile');
-  cards.forEach(function(el,i){
-    var d=Math.min(i,6)*45;
-    el.style.setProperty('--d',d+'ms');
-    el.classList.remove('stagger');
-    void el.offsetWidth;
+  var view=document.querySelector('.view.on');if(!view)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(view!==motionView){motionView=view;motionSeen=new WeakSet();}
+  var cards=view.querySelectorAll('.card,.hero,.arc-hero,.daycard,.rcard,.member,.stepbig,.timerbox,.ks-day');
+  var i=0;cards.forEach(function(el){
+    if(motionSeen.has(el))return;motionSeen.add(el);
+    var d=Math.min(i++,6)*32;el.style.setProperty('--d',d+'ms');
     el.classList.add('stagger');
-    /* drop the class once the entrance is done, so hover lift works and
-       no card can ever be left at opacity 0 */
-    setTimeout(function(){el.classList.remove('stagger');},d+260);
+    setTimeout(function(){el.classList.remove('stagger');},d+350);
   });
 }
-var statRaf=null;
+/* Animate the presentation, never the actual budget number: prevents transient false values. */
 function animateStats(){
-  if(typeof requestAnimationFrame!=='function')return;
-  try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){return;}
-  var defs=[
-    {id:'stWeekCost',kind:'money'},
-    {id:'stPlanned',kind:'count'},
-    {id:'stBudget',kind:'money'}
-  ];
-  var targets=[];
-  defs.forEach(function(def){
-    var el=document.getElementById(def.id);
-    if(!el)return;
-    var txt=el.textContent;
-    var val=def.kind==='money'?parseFloat(txt.replace(/[^0-9.\-]/g,'')):parseInt(txt,10);
-    if(isNaN(val))return;
-    targets.push({el:el,kind:def.kind,final:val,finalText:txt});
-  });
-  if(!targets.length)return;
-  if(statRaf)cancelAnimationFrame(statRaf);
-  var start=null;
-  function frame(ts){
-    if(start===null)start=ts;
-    var p=Math.min(1,(ts-start)/400);
-    var e=1-Math.pow(1-p,3);
-    targets.forEach(function(tg){
-      var v=tg.final*e;
-      tg.el.textContent=tg.kind==='money'?money(v):(Math.round(v)+' of 7');
-    });
-    if(p<1){statRaf=requestAnimationFrame(frame);}
-    else{targets.forEach(function(tg){tg.el.textContent=tg.finalText;});statRaf=null;}
-  }
-  statRaf=requestAnimationFrame(frame);
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  ['arcBudgetLeft','arcFreezer','plateCount'].forEach(function(id){var el=document.getElementById(id);if(!el)return;el.classList.remove('stat-motion');void el.offsetWidth;el.classList.add('stat-motion');setTimeout(function(){el.classList.remove('stat-motion');},350);});
 }
 function positionNavInd(){
   var ind=document.getElementById('navInd');
@@ -1268,7 +1497,7 @@ var pickFilter={q:'',cat:'all'};
 var jarPick=null;
 var jarTimer=null;
 var TITLES={tonight:'Tonight',week:'Week plan',shopping:'Shopping list',recipes:'Recipes',kitchen:'Use it first',household:'Household',settings:'Settings',detail:'Recipe',cook:'Cook Mode'};
-var SUBTITLES={tonight:"Tonight's dinner, who's eating, and what it costs.",week:'Seven days of dinners, planned once and done.',shopping:'Everything the week needs, gathered in one list.',recipes:'Sixty-four starters and your own \u2014 pick one and cook.',kitchen:'Leftovers and freezer finds, used before anything new.',household:'Who eats at your table, and what to watch for.',settings:'Currency, text size, backup \u2014 your planner, your way.',detail:'Everything about this recipe.',cook:'One step at a time.'};
+var SUBTITLES={tonight:"A calmer plan for dinner and the week ahead.",week:'Seven days of dinners, planned once and done.',shopping:'Everything the week needs, gathered in one list.',recipes:'Sixty-four starters and your own \u2014 pick one and cook.',kitchen:'Leftovers and freezer finds, used before anything new.',household:'Who eats at your table, and what to watch for.',settings:'Currency, text size, backup \u2014 your planner, your way.',detail:'Everything about this recipe.',cook:'One step at a time.'};
 
 function render(){
   document.body.className='t'+S.textSize+(S.easyFont?' easy':'');
@@ -1393,14 +1622,15 @@ function renderTonight(){
   });
   document.getElementById('btnUndoTonight').style.display=t.change?'':'none';
   document.getElementById('planState').textContent=t.change?('Tonight only: '+(t.change==='swap'?'swapped to a quick recipe.':t.change==='leftovers'?'leftovers from the shelf.':'eat out.')):'Tonight follows the week plan.';
-  renderStats();
+  renderArcHero();
   var strip=document.getElementById('weekStrip');
   var order=[6,0,1,2,3,4,5];
   strip.innerHTML=order.map(function(i){
     var d=S.week[i]||{};
     var r=d.dinner?recipeById(d.dinner):null;
     var letter=r?r.name.charAt(0).toUpperCase():(d.eatOut?'E':(d.leftovers?'L':'—'));
-    return '<button class="wday'+(i===t.idx?' today':'')+'" data-day="'+i+'"><span class="wd">'+DAYS[i]+'</span><span class="wtile">'+letter+'</span></button>';
+    var label=r?r.name:(d.eatOut?'Eat out':(d.leftovers?'Leftovers':'Not planned'));
+    return '<button class="wday'+(i===t.idx?' today':'')+'" data-day="'+i+'" title="'+esc(DAYFULL[i]+': '+label)+'"'+(i===t.idx?' aria-current="date"':'')+'><span class="wd">'+DAYS[i]+'</span><span class="wtile">'+esc(letter)+'</span><span class="dash-daymeal">'+esc(label)+'</span></button>';
   }).join('');
   strip.querySelectorAll('[data-day]').forEach(function(btn){
     btn.onclick=function(){show('week');};
@@ -1414,25 +1644,51 @@ function renderTonight(){
   var toGet=rows.filter(function(r){return !S.shopChecked[r.key];}).length;
   var sc=document.getElementById('shopSumCounts');
   if(sc)sc.textContent=toGet+' to get, '+(rows.length-toGet)+' in the basket';
+  var sb=document.getElementById('dashShopBar');
+  if(sb){var spct=rows.length?Math.round((rows.length-toGet)/rows.length*100):0;sb.style.width=spct+'%';sb.parentElement.setAttribute('aria-valuenow',spct);}
   renderRequests();
   renderGoing();
 }
-/* ---- stat row: tonight's numbers, set from the real week (round-4 layout) ---- */
-function renderStats(){
-  var wc=weekCost();
+/* ---- Kitchen story dashboard ---- */
+function renderArcHero(){
+  var hero=document.getElementById('arcHero');if(!hero)return;
+  var wc=weekCost(),t=effTonight(),mealEl=document.getElementById('tonightMeal');
+  document.getElementById('arcMeal').textContent=mealEl?mealEl.textContent:'Nothing planned yet';
+  document.getElementById('plateDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · Tonight’s dinner';
+  var cta=document.getElementById('plateRecipe'),cook=document.getElementById('ksCook');
+  if(t.mode==='recipe'&&t.recipe){
+    document.getElementById('arcMeta').textContent=fmtTime(t.recipe.time)+'  ·  Serves '+t.recipe.serv+'  ·  '+money(t.recipe.cost*t.recipe.serv)+' for the meal';
+    cta.textContent='View recipe →';cta.onclick=function(){openDetail(t.recipe.id);};cook.textContent='Start cooking ↗';cook.onclick=function(){startCook(t.recipe.id);};
+  }else{
+    document.getElementById('arcMeta').textContent=t.mode==='none'?'Choose a recipe and make tonight a little easier.':document.getElementById('tonightMeta').textContent;
+    cta.textContent='Choose a recipe →';cta.onclick=function(){openPicker(t.idx,'week');};cook.textContent='Browse recipes ↗';cook.onclick=function(){show('recipes');};
+  }
+  var order=[6,0,1,2,3,4,5],count=0,days=document.getElementById('plateDays');days.innerHTML='';
+  order.forEach(function(di){
+    var d=S.week[di]||{},r=d.dinner?recipeById(d.dinner):null;
+    var planned=!!(r||d.eatOut||d.leftovers),label=r?r.name:d.eatOut?'Eat out':d.leftovers?'Leftovers':'Choose dinner';
+    if(planned)count++;
+    var btn=document.createElement('button');btn.type='button';btn.className='ks-day'+(planned?' is-planned':'')+(di===t.idx?' is-today':'');
+    btn.title=DAYFULL[di]+': '+label;btn.setAttribute('aria-label',DAYFULL[di]+': '+label+'. Edit dinner');if(di===t.idx)btn.setAttribute('aria-current','date');
+    btn.innerHTML='<span class="ks-day-head"><span>'+esc(DAYS[di])+(di===t.idx?' · Today':'')+'</span><span class="ks-day-state" aria-hidden="true">'+(planned?'✓':'+')+'</span></span><span class="ks-day-name">'+esc(label)+'</span>';
+    btn.onclick=function(){openPicker(di,'week');};days.appendChild(btn);
+  });
+  document.getElementById('plateRing').style.width=(count/7*100)+'%';
+  document.getElementById('plateCount').textContent=count+' of 7 planned';
+  /* budget card: real numbers only — left = budget minus spent */
   var left=S.budget-wc.total;
-  var hero=document.getElementById('stWeekCost');
-  if(hero)hero.textContent=money(wc.total);
-  var sub=document.getElementById('stWeekCostSub');
-  if(sub)sub.textContent=left>=0?('You have '+money(left)+' left in your budget'):('You are '+money(-left)+' over budget');
-  var tr=document.getElementById('stTrend');
-  if(tr){tr.textContent=left>=0?'Under budget':'Over budget';tr.classList.toggle('over',left<0);}
-  var pl=document.getElementById('stPlanned');
-  if(pl)pl.textContent=wc.count+' of 7';
-  var bg=document.getElementById('stBudget');
-  if(bg)bg.textContent=money(S.budget);
-  var ar=document.getElementById('statArrow');
-  if(ar)ar.onclick=function(){show('week');};
+  var leftEl=document.getElementById('arcBudgetLeft');
+  leftEl.textContent=money(left)+' left';
+  leftEl.classList.toggle('warn',left<0);
+  document.getElementById('arcBudgetSub').textContent='of '+money(S.budget)+' grocery budget';
+  var pct=S.budget>0?Math.min(100,wc.total/S.budget*100):(wc.total>0?100:0);
+  document.getElementById('arcBudgetBar').style.width=pct.toFixed(0)+'%';
+  /* freezer card: real Use it first count */
+  document.getElementById('arcFreezer').textContent=String((S.kitchen||[]).length);
+  /* status line: honest planned count, never a 7/7 claim that is not true */
+  var st=document.getElementById('arcStatus');
+  st.textContent=count===7?'All set for the week.':(7-count)+' dinner'+(7-count===1?'':'s')+' left to plan · Tap a day to edit';
+  document.getElementById('arcWeekBtn').onclick=function(){show('week');};
 }
 function renderWeek(){
   var tl=document.getElementById('themeList');
