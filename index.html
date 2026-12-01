@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeSpends Meal Planner — Week, Recipes &amp; Shopping</title>
+<style>
+  /* SafeSpends Meal Planner — original Forest design system (pale sage + deep leaf green) */
+  :root{
+    --bg:#e9ebe9; --bg2:#f5f6f5; --card:#fdfdfc; --card2:#eef1ea; --ink:#131a15; --mut:#646d67;
+    --line:#e6e8e6; --acc:#1d7347; --accInk:#ffffff; --accSoft:#e3ead6;
+    --btn:#18623c; --btnDeep:#0d5c33; --leaf:#1c7247;
+    --deep:#145534; --deep2:#10452a; --darkpanel:#072013; --amber:#b97f10;
+    --bad:#c0392b; --r:22px; --nav:rgba(245,246,245,0.94);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:15px; line-height:1.45}
+  body.t1{font-size:14px} body.t2{font-size:15px} body.t3{font-size:18px}
+  body.easy{font-family:Verdana,Geneva,sans-serif;letter-spacing:.02em;word-spacing:.05em}
+  .wrap{max-width:620px; margin:0 auto; padding:14px 14px 118px; background:var(--bg2)}
+  header.top{display:flex; align-items:center; gap:10px; padding:6px 2px 12px; flex-wrap:wrap}
+  .mark{width:40px;height:40px;border-radius:12px;background:var(--leaf);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .mark svg{width:23px;height:23px;display:block}
+  .btn svg{width:19px;height:19px;display:block}
+  .ic-sun{display:none}
+  body.dark .ic-sun{display:block}
+  body.dark .ic-moon{display:none}
+  .brand{font-weight:800; font-size:22px; letter-spacing:-.3px; line-height:1.1; color:#131a15}
+  .brand small{display:block; font-weight:600; font-size:11.5px; color:var(--mut); letter-spacing:.4px; text-transform:uppercase}
+  .topsp{flex:1}
+  .searchrow{flex-basis:100%}
+  .searchrow input{width:100%}
+  /* generic */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:24px; margin:0 0 18px; box-shadow:0 1px 2px rgba(19,26,21,0.04)}
+  .card h3{margin:0 0 4px; font-size:18px; font-weight:600}
+  .card .sub{color:var(--mut); font-size:13.5px; margin:0 0 10px}
+  h2{margin:0 0 6px;font-size:22px; font-weight:700; letter-spacing:-.3px}
+  .topbar h2{font-size:28px; letter-spacing:-.5px}
+  p.lead{margin:0 0 10px;color:var(--mut)}
+  .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .grow{flex:1}
+  .mut{color:var(--mut)} .small{font-size:13px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; border:none; cursor:pointer; border-radius:999px; height:48px; padding:0 20px; font-size:15px; font-weight:600; background:var(--btn); color:var(--accInk); transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+  .btn:hover{transform:translateY(-1px); box-shadow:0 4px 12px rgba(16,69,42,0.18)}
+  .btn:active{transform:scale(0.97)}
+  .btn.ghost{background:var(--card); color:var(--btn); border:1.5px solid var(--btn)}
+  .btn.block{width:100%}
+  .btn.small{height:34px;padding:0 14px;font-size:13.5px}
+  #topDark{width:48px;padding:0}
+  .btn.danger{background:transparent; color:#8B1E1E; border:1.5px solid var(--line)}
+  button{cursor:pointer}
+  input,select,textarea{width:100%; background:var(--card2); color:var(--ink); border:1.5px solid var(--line); border-radius:14px; padding:11px 12px; font-size:15px; font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--acc); outline-offset:0; border-color:transparent}
+  textarea{min-height:90px; resize:vertical}
+  label.lbl{display:block; font-size:12px; font-weight:700; color:var(--mut); margin:12px 0 6px; text-transform:uppercase; letter-spacing:1px}
+  /* hero */
+  .hero{background:linear-gradient(180deg,#135332 0%,#11492d 100%); border:none; border-radius:20px; padding:24px 24px 22px; margin-bottom:18px; position:relative; overflow:hidden; color:#fff}
+  .hero:before{content:""; position:absolute; right:-46px; top:-46px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%)}
+  .hero:after{content:""; position:absolute; left:-30px; bottom:-70px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle,rgba(29,115,71,.55),transparent 68%)}
+  .hero .lab{font-size:12.5px; font-weight:800; letter-spacing:1.6px; color:#bfe3cd; text-transform:uppercase}
+  .hero .meal{font-size:36px; font-weight:700; letter-spacing:-.5px; line-height:1.12; margin:4px 0 2px; color:#fff; position:relative}
+  .hero .say{color:#d8e8dc; font-size:14.5px; position:relative}
+  .hero .say b{color:#fff}
+  .hero .btn{background:#fff; color:#10452a}
+  .hero .btn.ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.5)}
+  .notice{background:#fdf3dc;border:1px solid var(--amber);border-radius:12px;padding:12px 14px;color:#5b4305; position:relative}
+  .demobanner{background:var(--acc); color:var(--accInk); font-weight:800; text-align:center; padding:10px 12px; border-radius:12px; margin-bottom:12px; font-size:14px}
+  .flag{background:#fdeceb;border:1px solid #e8a49b;border-radius:12px;padding:10px 13px;color:#7a2318;font-size:13.5px}
+  /* stat strip */
+  .stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin-bottom:18px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 1px 2px rgba(19,26,21,0.04); position:relative}
+  .stat .k{font-size:12px; font-weight:700; letter-spacing:1px; color:var(--mut); text-transform:uppercase}
+  .stat .v{font-size:36px; font-weight:700; letter-spacing:-.5px; margin-top:4px; font-variant-numeric:tabular-nums}
+  .stat .v.warn{color:var(--bad)}
+  .stat.hero-stat{background:linear-gradient(180deg,#135332 0%,#11492d 100%); border:none; color:#fff; padding:20px 20px 18px}
+  .stat.hero-stat .k{font-size:16px; font-weight:600; letter-spacing:.2px; text-transform:none; color:rgba(255,255,255,0.85)}
+  .stat.hero-stat .v{font-size:48px; color:#fff}
+  .stat.hero-stat .trend{display:inline-block; margin-top:10px; padding:4px 11px; border:1px solid rgba(255,255,255,0.65); border-radius:999px; font-size:12px; font-weight:600; color:#fff; min-height:22px}
+  .stat.hero-stat .trend:empty{display:none}
+  .stat-arrow{position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.75); background:rgba(255,255,255,0.14); color:#fff; font-size:17px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; transition:background .12s ease, transform .12s ease}
+  .stat-arrow:hover{background:rgba(255,255,255,0.28)}
+  .stat-arrow:active{transform:scale(0.94)}
+  /* chips + tags */
+  .chip{display:inline-block;background:#e3f2e8;color:var(--deep);font-size:11.5px;font-weight:700;padding:3px 10px;border:1px solid #bfdcc9;border-radius:999px;margin:2px 4px 2px 0; min-height:22px; line-height:1.3}
+  .chip.done{background:#e3f2e8;color:#145534;border-color:#bfdcc9}
+  .chip.prog{background:#fdf3e2;color:#8a5a12;border-color:#f0d9a8}
+  .chip.warn{background:#fdeceb;color:#8a2a1d;border-color:#f0c4bd}
+  .qa{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .qa button{border:1.5px solid var(--btn); background:var(--card); color:var(--btn); border-radius:999px; height:36px; padding:0 14px; font-size:14px; font-weight:600; cursor:pointer; transition:transform .12s ease}
+  .qa button:hover{transform:translateY(-1px)}
+  .qa button.on{background:var(--acc); border-color:var(--acc); color:var(--accInk)}
+  .qa button:active{transform:scale(0.96)}
+  /* day cards + slots */
+  .daycard{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:15px 16px; margin:0 0 12px}
+  .daycard.today{border:2px solid var(--acc)}
+  .daycard .dhead{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+  .daycard .dname{font-weight:800; font-size:16.5px}
+  .daycard .ddate{color:var(--mut); font-size:13px}
+  .slot{display:flex; align-items:center; gap:10px; width:100%; background:var(--card2); border:1.5px solid var(--line); border-radius:14px; padding:11px 13px; margin-top:8px; cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; font-size:15px; transition:transform .12s ease, border-color .12s ease}
+  .slot:hover{border-color:var(--acc); transform:translateY(-1px)}
+  .slot .sl{font-size:11px; font-weight:800; letter-spacing:.8px; color:var(--mut); text-transform:uppercase; width:74px; flex:none}
+  .slot .sv{flex:1; font-weight:650}
+  .slot .sv .empty{color:var(--mut); font-weight:500}
+  .slot .sc{color:var(--mut); font-size:13px; flex:none}
+  .slot .sx{border:none; background:none; color:var(--mut); font-size:18px; cursor:pointer; flex:none; padding:2px 4px}
+  /* recipe cards */
+  .rgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .rcard{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease}
+  .rcard:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(16,69,42,0.12)}
+  .rcard .rn{font-weight:800; font-size:15.5px; line-height:1.25}
+  .rcard .rm{color:var(--mut); font-size:13px; margin-top:3px}
+  /* shopping */
+  .shoprow{display:flex; align-items:center; gap:10px; padding:12px 2px; border-bottom:1px solid var(--line)}
+  .shoprow:last-child{border-bottom:none}
+  .shoprow input[type=checkbox]{width:22px; height:22px; accent-color:var(--acc); flex:none; padding:0}
+  .shoprow .nm{flex:1; font-size:15px}
+  .shoprow .nm.done{color:var(--mut); text-decoration:line-through}
+  .shoprow input.qty{width:76px; flex:none; padding:7px 8px; font-size:14.5px}
+  .shoprow .un{color:var(--mut); font-size:13px; width:44px; flex:none}
+  .aisle{font-size:12px; font-weight:800; letter-spacing:1px; color:var(--mut); text-transform:uppercase; margin:14px 0 2px}
+  /* members */
+  .member{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin:0 0 10px}
+  .member .mn{font-weight:800; font-size:16px}
+  .eatrow{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line)}
+  .eatrow:last-child{border-bottom:none}
+  .eatrow .av,.member .av{width:40px; height:40px; border-radius:50%; background:#f4c9b4; color:#131a15; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex:none}
+  .eatrow:nth-child(4n+2) .av,.member:nth-child(4n+2) .av{background:#d8efe0}
+  .eatrow:nth-child(4n+3) .av,.member:nth-child(4n+3) .av{background:#d9e2f3}
+  .eatrow:nth-child(4n+4) .av,.member:nth-child(4n+4) .av{background:#fbeed3}
+  .member .av{display:inline-flex}
+  .eatrow input[type=checkbox]{width:22px; height:22px; accent-color:var(--acc); margin-left:auto; flex:none}
+  /* cook mode */
+  .stepbig{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; font-size:19px; line-height:1.5; min-height:120px}
+  .timerbox{background-color:var(--darkpanel); background-image:repeating-radial-gradient(circle at 50% 118%, rgba(255,255,255,0) 0 44px, rgba(255,255,255,0.05) 44px 45px, rgba(255,255,255,0) 45px 88px, rgba(255,255,255,0.04) 88px 89px, rgba(255,255,255,0) 89px 132px); color:#eaf5ec; border-radius:20px; padding:18px; text-align:center}
+  .timerbox .tdisp{font-size:44px; font-weight:800; letter-spacing:1px; font-variant-numeric:tabular-nums}
+  .timerbox .btn{background:#fff; color:#10452a}
+  .timerbox .btn.ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.5)}
+  /* jar */
+  .jarface{font-size:64px; text-align:center; line-height:1; transition:transform .15s ease}
+  .jarface.shake{animation:jarshake .12s ease-in-out infinite}
+  @keyframes jarshake{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+  @keyframes viewIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:translateY(0)}}
+  @keyframes sheetUp{from{transform:translateY(40px); opacity:.4}to{transform:translateY(0); opacity:1}}
+  @keyframes flashring{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+  .flash{animation:flashring 1.2s ease-out 2}
+  .foot{text-align:center; color:var(--mut); font-size:13px; margin:26px 0 4px; line-height:1.5; padding:0 10px}
+  /* bottom nav */
+  nav.bot{position:fixed; left:0; right:0; bottom:0; background:var(--nav); backdrop-filter:blur(12px); border-top:1px solid var(--line); z-index:40}
+  nav.bot .in{max-width:620px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr 74px 1fr 1fr; padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  nav.bot button{background:none; border:none; color:var(--mut); font-size:11.5px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 0}
+  nav.bot button .gi{display:flex; align-items:center; justify-content:center; line-height:1}
+  nav.bot button .gi svg{width:20px; height:20px; display:block}
+  nav.bot button.on{color:var(--ink)}
+  nav.bot button.on .gi{color:var(--acc)}
+  nav.bot .plus{width:52px; height:52px; border-radius:50%; background:var(--btn); color:#fff; font-size:27px; margin:-20px auto 0; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,.35); border:3px solid var(--bg); cursor:pointer}
+  nav.bot .plus svg{width:24px; height:24px; display:block}
+  /* sheet */
+  .scrim{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:50; display:none}
+  .scrim.open{display:block}
+  .sheet{position:fixed; left:0; right:0; bottom:0; z-index:51; background:var(--bg2); border-radius:24px 24px 0 0; border-top:1px solid var(--line); max-width:620px; margin:0 auto; padding:18px 18px calc(20px + env(safe-area-inset-bottom)); display:none; max-height:88vh; overflow-y:auto}
+  .sheet.open{display:block; animation:sheetUp .28s ease}
+  .sheet h3{margin:2px 0 6px; font-size:18px}
+  .trow{display:flex; align-items:center; gap:12px; width:100%; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px 15px; cursor:pointer; text-align:left; color:var(--ink); font-family:inherit; margin-bottom:9px}
+  .trow .gi{display:flex; align-items:center; justify-content:center; width:28px; flex:none; color:var(--mut)}
+  .trow .gi svg{width:20px; height:20px; display:block}
+  .trow .t{display:block; font-weight:750; font-size:15.5px}
+  .trow .d{display:block; font-size:12.5px; color:var(--mut); margin-top:1px}
+  .trow .chev{margin-left:auto; flex:none; color:var(--mut); font-size:24px; font-weight:700; line-height:1; padding-left:8px}
+  /* print */
+  #printSheet{display:none}
+  @media print{
+    body>*{display:none !important}
+    #printSheet{display:block !important; color:#000; font-family:Georgia,serif; padding:24px}
+    #printSheet h1{font-size:24px; margin:0 0 2px}
+    #printSheet h2{font-size:16px; margin:18px 0 6px}
+    #printSheet table{width:100%; border-collapse:collapse}
+    #printSheet td{padding:4px 0; border-bottom:1px solid #ddd; font-size:13.5px}
+    #printSheet .r{text-align:right}
+  }
+  /* views */
+  .view{display:none} .view.on{display:block; animation:viewIn .25s ease}
+  /* desktop sidebar + top bar */
+  .side{display:none}
+  .topbar{display:none}
+  @media (min-width:960px){
+    body{display:flex; align-items:flex-start; max-width:1670px; margin:0 auto}
+    .side{display:block; position:sticky; top:0; height:100vh; overflow-y:auto; width:250px; flex:none; background:var(--bg2); border-right:1px solid var(--line); padding:20px 14px 24px}
+    .wrap{flex:1; min-width:0; max-width:none; margin:0; padding:26px 28px 44px 16px}
+    nav.bot{display:none}
+    header.top{display:none}
+    .topbar{display:flex; align-items:center; gap:12px; margin-bottom:16px}
+    .topbar input{max-width:420px}
+    .rgrid{grid-template-columns:1fr 1fr 1fr}
+  }
+  .side .sbrand{display:flex; align-items:center; gap:10px; padding:2px 8px 6px}
+  .side .grp{font-size:11px; letter-spacing:1.4px; color:var(--mut); font-weight:800; margin:13px 10px 5px; text-transform:uppercase}
+  .side button.nav{position:relative; display:flex; align-items:center; gap:11px; width:100%; background:none; border:none; color:var(--mut); font-family:inherit; font-size:15px; font-weight:600; padding:9px 12px; border-radius:12px; cursor:pointer; text-align:left; transition:background .12s ease}
+  .side button.nav:hover{background:var(--card2)}
+  .side button.nav.on{background:none; color:#131a15; font-weight:800}
+  .side button.nav.on::before{content:""; position:absolute; left:-14px; top:50%; transform:translateY(-50%); width:4px; height:40px; background:var(--acc); border-radius:0 4px 4px 0}
+  .side button.nav .gi{display:flex; align-items:center; justify-content:center; width:23px; flex:none; color:var(--mut)}
+  .side button.nav .gi svg{width:19px; height:19px; display:block}
+  .side button.nav.on .gi{color:var(--acc)}
+  .navbadge{margin-left:auto; background:var(--btn); color:#fff; font-size:11.5px; font-weight:700; line-height:1; padding:4px 8px; border-radius:999px}
+  .navbadge:empty{display:none}
+  .side .addbtn{margin:14px 8px 2px; width:calc(100% - 16px)}
+  @media (max-width:960px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat.hero-stat{grid-column:1 / -1}
+  }
+  @media (max-width:480px){
+    .stat .v{font-size:24px}
+    .stat.hero-stat .v{font-size:36px}
+    .hero .meal{font-size:27px}
+    .rgrid{grid-template-columns:1fr}
+  }
+  /* rescue: when the viewer forces a wide layout onto a narrow screen
+     (in-app preview / desktop-site mode), force the mobile layout */
+  body.force-mobile{display:block}
+  body.force-mobile .side{display:none}
+  body.force-mobile .topbar{display:none}
+  body.force-mobile nav.bot{display:block}
+  body.force-mobile header.top{display:flex}
+  body.force-mobile .wrap{flex:none; min-width:0; max-width:620px; margin:0 auto; padding:14px 14px 118px}
+  body.force-mobile .rgrid{grid-template-columns:1fr}
+  /* setup overlay */
+  .setup{position:fixed; inset:0; z-index:80; background:rgba(7,32,19,.55); display:none; align-items:flex-start; justify-content:center; overflow-y:auto; padding:20px 14px}
+  .setup.open{display:flex}
+  .setup .card{max-width:620px; width:100%; margin:20px auto}
+  html{color-scheme:light}
+  body.dark{
+    --bg:#0B1F14; --bg2:#0f2a1b; --card:#132A1D; --card2:#1a3a28; --ink:#f1ebe4; --mut:rgba(241,235,228,0.62);
+    --line:#1e3a2b; --acc:#3aa76d; --accInk:#ffffff; --accSoft:#1a3a28;
+    --btn:#2f9e63; --btnDeep:#1d7347; --leaf:#2f9e63;
+    --deep:#7cc79c; --deep2:#3aa76d; --darkpanel:#072013; --amber:#e0a83c;
+    --bad:#ff8a7a; --nav:rgba(11,31,20,0.94);
+    color-scheme:dark;
+  }
+  body.dark .side button.nav.on{color:#f1ebe4}
+  body.dark .brand{color:#f1ebe4}
+  body.dark .chip{background:#1a3a28;color:#7cc79c;border-color:#2a5238}
+  body.dark .chip.prog{background:#3a2e12;color:#f0c98a;border-color:#5a4a22}
+  body.dark .chip.warn{background:#3a1d18;color:#ffb3a6;border-color:#6b322a}
+  body.dark .btn.danger{color:#FF8A8A}
+  body.dark .notice{background:#3a2e12; color:#f5e6b8}
+  body.dark .flag{background:#3a1d18; border-color:#6b322a; color:#ffb3a6}
+  body.dark .hero .btn{background:#fff; color:#10452a}
+</style>
+</head>
+<body class="t2">
+<aside class="side">
+  <div class="sbrand">
+    <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><path fill="#fff" d="M12 12.5C12 8.8 9.4 6.2 5.3 6.2c0 4.1 2.6 6.3 6.7 6.3z"/><path fill="#fff" d="M12 10.8c0-3.6 2.4-5.9 6.7-5.9 0 4-2.5 6.2-6.7 5.9z"/></svg></div>
+    <div class="brand">SafeSpends<small>Meal Planner</small></div>
+  </div>
+  <button class="btn addbtn" id="sideAdd">＋ Add a recipe</button>
+  <div class="grp">Plan</div>
+  <button class="nav on" data-v="tonight"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/></svg></span>Tonight</button>
+  <button class="nav" data-v="week"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span>Week plan</button>
+  <button class="nav" data-v="shopping"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1.2 10a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7L5 8.5z"/><path d="M8.5 8.5L12 4.5l3.5 4"/></svg></span>Shopping list<span class="navbadge" id="shopBadge"></span></button>
+  <div class="grp">Kitchen</div>
+  <button class="nav" data-v="recipes"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2z"/><path d="M12 6.5v14"/></svg></span>Recipes</button>
+  <button class="nav" data-v="kitchen"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M4.5 8l15 8M19.5 8l-15 8"/></svg></span>Use it first</button>
+  <button class="nav" data-v="household"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.9c2.5.3 4.2 1.7 4.7 4.1"/></svg></span>Household</button>
+  <div class="grp">Your data</div>
+  <button class="nav" data-print="1"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="7.5" rx="1.8"/><path d="M7 12.5h10V20H7z"/><circle cx="17" cy="11" r=".9" fill="currentColor" stroke="none"/></svg></span>Print plan</button>
+  <button class="nav" data-v="settings"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg></span>Settings</button>
+  <button class="nav" data-dark-toggle="1"><span class="gi" id="sideDarkIcon"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.6A8.2 8.2 0 0 1 10.4 4 8.2 8.2 0 1 0 20 13.6z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg></span><span id="sideDarkLabel">Night mode</span></button>
+</aside>
+<div class="wrap">
+  <div class="demobanner">DEMO · Saving is off in this demo — try everything, nothing is kept. The full version saves on your device.</div>
+  <header class="top">
+    <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><path fill="#fff" d="M12 12.5C12 8.8 9.4 6.2 5.3 6.2c0 4.1 2.6 6.3 6.7 6.3z"/><path fill="#fff" d="M12 10.8c0-3.6 2.4-5.9 6.7-5.9 0 4-2.5 6.2-6.7 5.9z"/></svg></div>
+    <div class="brand">SafeSpends<small>Meal Planner</small></div>
+    <div class="topsp"></div>
+    <button class="btn ghost" id="topDark" data-dark-toggle="1"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.6A8.2 8.2 0 0 1 10.4 4 8.2 8.2 0 1 0 20 13.6z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg></button>
+    <button class="btn" id="topAdd">＋ Add</button>
+    <div class="searchrow"><input type="text" id="topSearch" placeholder="Search recipes…" autocomplete="off"></div>
+  </header>
+  <div class="topbar">
+    <h2 style="margin:0" id="topTitle">Tonight</h2>
+    <div class="topsp"></div>
+    <input type="text" id="topSearchDesk" placeholder="Search recipes…" autocomplete="off">
+    <button class="btn ghost small" id="topDarkDesk" data-dark-toggle="1"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.6A8.2 8.2 0 0 1 10.4 4 8.2 8.2 0 1 0 20 13.6z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><span id="topDarkDeskLbl">Night mode</span></button>
+    <button class="btn small" data-print="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="7.5" rx="1.8"/><path d="M7 12.5h10V20H7z"/><circle cx="17" cy="11" r=".9" fill="currentColor" stroke="none"/></svg> Print plan</button>
+  </div>
+
+  <div class="view on" id="view-tonight">
+    <div class="stats">
+      <div class="stat hero-stat"><div class="k">Dinners this week</div><div class="v" id="stWeekCost">—</div><div class="trend" id="stTrend"></div><button class="stat-arrow" id="statArrow" aria-label="Open week plan">→</button></div>
+      <div class="stat"><div class="k">Planned dinners</div><div class="v" id="stPlanned">—</div></div>
+      <div class="stat"><div class="k">Weekly budget</div><div class="v" id="stBudget">—</div></div>
+    </div>
+    <section class="hero" id="tonightHero">
+      <div class="lab" id="tonightLab">Tonight's dinner</div>
+      <div class="meal" id="tonightMeal">—</div>
+      <p class="say" id="tonightMeta"></p>
+      <div id="tonightFlags" style="margin:8px 0"></div>
+      <div class="row" style="position:relative">
+        <button class="btn" id="btnTonightRecipe">View recipe</button>
+        <button class="btn ghost" id="btnEasySwap">Easier swap</button>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Who is eating?</h3>
+      <p class="sub">Tick who is at the table tonight. Notes on each person are checked against tonight's dinner.</p>
+      <div id="eatList"></div>
+    </section>
+    <section class="card" id="plansCard">
+      <h3>Plans changed?</h3>
+      <p class="sub">Change tonight only — the rest of the week stays as planned.</p>
+      <div class="qa" id="plansBtns">
+        <button id="btnPlanSwap">Swap to something quick</button>
+        <button id="btnPlanLeft">Use leftovers</button>
+        <button id="btnPlanOut">Eat out tonight</button>
+      </div>
+      <div id="planLeftPick" style="display:none; margin-top:10px"></div>
+      <div id="planOutNote" style="display:none; margin-top:10px">
+        <label class="lbl">Where are you eating? (optional)</label>
+        <input type="text" id="eatOutNote" placeholder="e.g. Pizza place on Main Street">
+        <div class="row" style="margin-top:10px"><button class="btn" id="btnPlanOutSave">Set eat out</button></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost small" id="btnUndoTonight" style="display:none">Undo tonight's change</button></div>
+      <p class="mut small" id="planState" style="margin-top:8px"></p>
+    </section>
+    <section class="card" id="jarCard">
+      <h3>Meal Jar</h3>
+      <p class="sub">Cannot decide? Shake the jar and let it pick tonight's dinner.</p>
+      <div class="jarface" id="jarFace">🫙</div>
+      <div style="text-align:center; font-weight:800; font-size:17px; min-height:26px" id="jarResult">Shake to see a pick</div>
+      <div class="row" style="justify-content:center; margin-top:10px">
+        <button class="btn" id="btnShake">Shake the jar</button>
+        <button class="btn ghost" id="btnJarTonight" style="display:none">Use tonight</button>
+      </div>
+    </section>
+    <section class="card">
+      <h3>This week at a glance</h3>
+      <p class="sub">Tap a day to open the week plan.</p>
+      <div id="weekStrip"></div>
+    </section>
+  </div>
+
+  <div class="view" id="view-week">
+    <section class="card">
+      <h3>Your week</h3>
+      <p class="sub">Tap a dinner to pick a recipe, mark eat out, or use leftovers. Breakfast and lunch are quick notes you can type.</p>
+      <div class="row">
+        <button class="btn" id="btnFillWeek">Fill my week</button>
+        <button class="btn ghost" id="btnThemeEdit">Theme nights</button>
+      </div>
+      <p class="mut small" id="fillMsg" style="margin-top:8px"></p>
+    </section>
+    <section class="card" id="themeCard" style="display:none">
+      <h3>Theme nights</h3>
+      <p class="sub">Fill My Week and the Meal Jar follow these themes. Type anything — Pasta, Taco, Soup, Chicken, Pizza, Grill, Slow Cooker, or your own.</p>
+      <div id="themeList"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="btnThemeSave">Save theme nights</button></div>
+    </section>
+    <div id="weekList"></div>
+  </div>
+
+  <div class="view" id="view-shopping">
+    <section class="card">
+      <h3>Grocery budget</h3>
+      <div class="row">
+        <div class="grow"><label class="lbl">Weekly budget</label><input type="number" id="budgetInput" min="0" step="1"></div>
+        <div class="grow"><label class="lbl">Planned dinners total</label><div style="font-size:19px; font-weight:800; padding-top:6px" id="shopTotal">—</div></div>
+      </div>
+      <p class="mut small" id="budgetMsg" style="margin-top:8px"></p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost small" id="btnShopCsv">Export shopping list (CSV)</button>
+        <button class="btn ghost small" id="btnClearChecks">Clear checks</button>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Shopping list</h3>
+      <p class="sub">Built from your planned dinners. Same item, same unit? The amounts are added together. Tick things off as you shop.</p>
+      <div id="shopList"></div>
+      <h3 style="margin-top:16px">Add your own item</h3>
+      <div class="row">
+        <input type="text" id="csName" placeholder="Item name" style="flex:2">
+        <input type="number" id="csQty" min="0" step="0.5" placeholder="Qty" style="flex:1">
+        <input type="text" id="csUnit" placeholder="Unit" style="flex:1">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <select id="csAisle" style="flex:1">
+          <option>Produce</option><option>Meat &amp; Seafood</option><option>Dairy &amp; Eggs</option>
+          <option>Pantry</option><option>Frozen</option><option>Bakery</option><option>Household</option>
+        </select>
+        <button class="btn" id="btnAddCustom">Add item</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="view" id="view-recipes">
+    <section class="card">
+      <h3>Recipes</h3>
+      <p class="sub"><span id="recipeCount"></span> starter recipes, plus your own. Tap a recipe to see it, scale the servings, or start Cook Mode.</p>
+      <input type="text" id="recipeSearch" placeholder="Search recipes…" autocomplete="off">
+      <div class="qa" id="catChips" style="margin-top:10px"></div>
+    </section>
+    <div class="rgrid" id="recipeGrid"></div>
+    <section class="card" style="margin-top:14px">
+      <h3>Add your own recipe</h3>
+      <p class="sub">Type or paste your ingredients, one per line, like “1 cup flour”. Steps go one per line too.</p>
+      <label class="lbl">Recipe name</label>
+      <input type="text" id="nrName" placeholder="e.g. Tomato Pasta with Beans">
+      <div class="row">
+        <div class="grow"><label class="lbl">Time (minutes)</label><input type="number" id="nrTime" min="1" step="1" placeholder="30"></div>
+        <div class="grow"><label class="lbl">Servings</label><input type="number" id="nrServ" min="1" step="1" placeholder="4"></div>
+        <div class="grow"><label class="lbl">Cost per serving</label><input type="number" id="nrCost" min="0" step="0.1" placeholder="1.50"></div>
+      </div>
+      <label class="lbl">Category</label>
+      <select id="nrCat">
+        <option value="pasta">Pasta</option><option value="taco">Tacos &amp; Mexican</option>
+        <option value="soup">Soups</option><option value="chicken">Chicken</option>
+        <option value="pizza">Pizza</option><option value="grill">Grill</option>
+        <option value="slow">Slow Cooker</option><option value="beef">Beef</option>
+        <option value="veg">Vegetarian</option><option value="quick">Quick 20-min</option>
+      </select>
+      <label class="lbl">Tags</label>
+      <div class="qa" id="nrTags">
+        <button data-tag="vegetarian">Vegetarian</button>
+        <button data-tag="quick">Quick</button>
+        <button data-tag="kid-friendly">Kid-friendly</button>
+        <button data-tag="one-pot">One-pot</button>
+        <button data-tag="slow-cooker">Slow cooker</button>
+        <button data-tag="spicy">Spicy</button>
+        <button data-tag="freezer-friendly">Freezer-friendly</button>
+      </div>
+      <label class="lbl">Ingredients (one per line)</label>
+      <textarea id="nrIng" placeholder="1 lb chicken breast&#10;2 cups rice&#10;1 tbsp olive oil"></textarea>
+      <label class="lbl">Steps (one per line)</label>
+      <textarea id="nrSteps" placeholder="Cook the chicken until golden.&#10;Add the rice and stir.&#10;Serve hot."></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn" id="btnSaveRecipe">Save recipe</button></div>
+      <p class="lead" id="nrMsg" style="margin-top:8px"></p>
+    </section>
+  </div>
+
+  <div class="view" id="view-detail">
+    <section class="card" id="detailCard"></section>
+  </div>
+
+  <div class="view" id="view-cook">
+    <section class="card">
+      <h3 id="cookTitle">Cook Mode</h3>
+      <p class="sub" id="cookSub"></p>
+      <div class="stepbig" id="cookStep">—</div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost" id="btnStepPrev">← Back</button>
+        <button class="btn" id="btnStepNext">Next step →</button>
+        <button class="btn ghost" id="btnExitCook">Exit Cook Mode</button>
+      </div>
+    </section>
+    <section class="timerbox">
+      <div style="font-weight:800; letter-spacing:1px; text-transform:uppercase; font-size:12px">Kitchen timer</div>
+      <div class="tdisp" id="timerDisp">00:00</div>
+      <p style="margin:4px 0 10px; font-size:13px; color:#cfe8d8">Runs while this page is open. It does not send alerts when the page is closed.</p>
+      <div class="row" style="justify-content:center">
+        <input type="number" id="timerMin" min="1" max="180" step="1" value="10" style="width:96px; background:#fff; color:#10452a">
+        <span style="font-weight:700">min</span>
+        <button class="btn" id="btnTimerStart">Start</button>
+        <button class="btn ghost" id="btnTimerReset">Reset</button>
+      </div>
+      <p style="margin:10px 0 0; font-weight:800" id="timerMsg"></p>
+    </section>
+  </div>
+
+  <div class="view" id="view-kitchen">
+    <section class="card">
+      <h3>Use it first</h3>
+      <p class="sub">Leftovers and freezer items that should be eaten before anything new. “Use tonight” puts one straight onto tonight's dinner.</p>
+      <div id="kitchenList"></div>
+      <h3 style="margin-top:16px">Add an item</h3>
+      <div class="row">
+        <input type="text" id="kName" placeholder="Item — e.g. Cooked rice" style="flex:2">
+        <input type="text" id="kQty" placeholder="Amount — e.g. 2 cups" style="flex:1">
+      </div>
+      <label class="lbl">Use by / note</label>
+      <input type="text" id="kNote" placeholder="e.g. Use by Thursday">
+      <div class="row" style="margin-top:10px"><button class="btn" id="btnAddKitchen">Add to shelf</button></div>
+    </section>
+  </div>
+
+  <div class="view" id="view-household">
+    <section class="card">
+      <h3>Household</h3>
+      <p class="sub">Who eats at your table. Write notes like “vegetarian”, “peanut allergy”, “no mushrooms” — tonight's dinner is checked against them, and Fill My Week avoids clashes where it can.</p>
+      <div id="memberList"></div>
+      <h3 style="margin-top:16px">Add a person</h3>
+      <div class="row">
+        <input type="text" id="mName" placeholder="Name" style="flex:1">
+        <input type="text" id="mNotes" placeholder="Notes — e.g. vegetarian" style="flex:2">
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="btnAddMember">Add person</button></div>
+    </section>
+  </div>
+
+  <div class="view" id="view-settings">
+    <section class="card">
+      <h3>Settings</h3>
+      <label class="lbl">Currency</label>
+      <select id="setCurrency">
+        <option value="USD">USD ($)</option><option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option><option value="PKR">PKR (₨)</option>
+        <option value="INR">INR (₹)</option><option value="CAD">CAD (C$)</option>
+        <option value="AUD">AUD (A$)</option>
+      </select>
+      <label class="lbl">Text size</label>
+      <div class="row">
+        <button class="btn ghost small" data-ts="1">Small</button>
+        <button class="btn ghost small" data-ts="2">Normal</button>
+        <button class="btn ghost small" data-ts="3">Large</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="btnEasy" class="btn ghost small">Easy-read font: off</button>
+        <button id="btnHide" class="btn ghost small">Hide amounts: off</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="btnDark" class="btn ghost small" data-dark-toggle="1">Night mode: off</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost small" id="btnRedoSetup">Redo first-run setup</button>
+      </div>
+      <h3 style="margin-top:16px">Backup</h3>
+      <p class="sub">Your data lives only on this device. Export a backup file to keep it safe or move it to another device.</p>
+      <div id="backupNote"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="btnExport">Export backup (JSON)</button>
+        <button class="btn ghost" id="btnShopCsv2">Export shopping list (CSV)</button>
+        <label class="btn ghost" style="margin:0;cursor:pointer">Import backup<input type="file" id="fileImport" accept=".json,application/json" style="display:none"></label>
+      </div>
+      <h3 style="margin-top:16px">Start fresh</h3>
+      <p class="sub">Removes all meals, recipes you added, household and shopping data from this device. The 64 starter recipes come back, and display settings stay as they are.</p>
+      <button id="btnClear" class="btn danger">Clear everything</button>
+    </section>
+  </div>
+
+  <div class="foot">SafeSpends Meal Planner is a planning tool, not nutrition or medical advice.</div>
+</div>
+<nav class="bot"><div class="in">
+  <button data-v="tonight" class="on"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/></svg></span>Tonight</button>
+  <button data-v="week"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span>Week</button>
+  <div><div class="plus" id="navPlus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.25" fill="currentColor" stroke="none"/></svg></div></div>
+  <button data-v="shopping"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1.2 10a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7L5 8.5z"/><path d="M8.5 8.5L12 4.5l3.5 4"/></svg></span>Shopping</button>
+  <button id="botMore"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span>More</button>
+</div></nav>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="navSheet">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">All of your plan</h3><button class="btn ghost" id="sheetX">✕ Close</button></div>
+  <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">
+    <button class="trow" id="sheetAdd"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span><span class="t">Add a recipe</span><span class="d">Add your own recipe to the library</span></span><span class="chev">›</span></button>
+    <button class="trow" id="sheetJar"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="9" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.25" fill="currentColor" stroke="none"/></svg></span><span><span class="t">Meal Jar</span><span class="d">Let the jar pick tonight's dinner</span></span><span class="chev">›</span></button>
+    <button class="trow" data-v="tonight"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/></svg></span><span><span class="t">Tonight</span><span class="d">Tonight's dinner and who's eating</span></span><span class="chev">›</span></button>
+    <button class="trow" data-v="week"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span><span><span class="t">Week plan</span><span class="d">Seven days of meals</span></span><span class="chev">›</span></button>
+    <button class="trow" data-v="shopping"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1.2 10a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7L5 8.5z"/><path d="M8.5 8.5L12 4.5l3.5 4"/></svg></span><span><span class="t">Shopping list</span><span class="d">Auto-built from your week</span></span><span class="chev">›</span></button>
+    <button class="trow" data-v="recipes"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2z"/><path d="M12 6.5v14"/></svg></span><span><span class="t">Recipes</span><span class="d">64 starter recipes and your own</span></span><span class="chev">›</span></button>
+    <button class="trow" data-v="kitchen"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M4.5 8l15 8M19.5 8l-15 8"/></svg></span><span><span class="t">Use it first</span><span class="d">Leftovers and freezer shelf</span></span><span class="chev">›</span></button>
+    <button class="trow" data-v="household"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.9c2.5.3 4.2 1.7 4.7 4.1"/></svg></span><span><span class="t">Household</span><span class="d">People and their notes</span></span><span class="chev">›</span></button>
+    <button class="trow" data-print="1"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="7.5" rx="1.8"/><path d="M7 12.5h10V20H7z"/><circle cx="17" cy="11" r=".9" fill="currentColor" stroke="none"/></svg></span><span><span class="t">Print plan</span><span class="d">Clean print sheet</span></span><span class="chev">›</span></button>
+    <button class="trow" data-v="settings"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg></span><span><span class="t">Settings</span><span class="d">Currency, text size, backup</span></span><span class="chev">›</span></button>
+  </div>
+</div>
+<div class="scrim" id="pickScrim"></div>
+<div class="sheet" id="pickSheet">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0" id="pickTitle">Pick a recipe</h3><button class="btn ghost" id="pickX">✕ Close</button></div>
+  <input type="text" id="pickSearch" placeholder="Search recipes…" autocomplete="off" style="margin-top:10px">
+  <div class="qa" id="pickChips" style="margin-top:10px"></div>
+  <div id="pickList" style="margin-top:10px"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost small" id="pickEatOut">Mark eat out</button>
+    <button class="btn ghost small" id="pickLeft">Mark leftovers</button>
+    <button class="btn ghost small" id="pickClear">Clear this dinner</button>
+  </div>
+</div>
+<div id="printSheet"></div>
+
+<div class="setup" id="setupOverlay">
+  <div class="card">
+    <h2>Welcome to your Meal Planner</h2>
+    <p class="lead">Two minutes to set up — or skip and use the sample week. You can change everything later in Settings and Household.</p>
+    <label class="lbl">Who eats at your table? (names)</label>
+    <div class="row">
+      <input type="text" id="suM1" value="Sarah" style="flex:1">
+      <input type="text" id="suM2" value="Tom" style="flex:1">
+      <input type="text" id="suM3" value="Ella" style="flex:1">
+      <input type="text" id="suM4" value="Max" style="flex:1">
+    </div>
+    <label class="lbl">Weekly food budget</label>
+    <input type="number" id="suBudget" min="0" step="1" value="120">
+    <label class="lbl">Theme nights (one per day)</label>
+    <div id="suThemes"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="btnSetupDone">Start planning</button>
+      <button class="btn ghost" id="btnSetupSkip">Skip — use the sample week</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var KEY='safespends.meal';
+var SYM={USD:'$',EUR:'€',GBP:'£',PKR:'₨',INR:'₹',CAD:'C$',AUD:'A$'};
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var DAYFULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var AISLES=['Produce','Meat & Seafood','Dairy & Eggs','Pantry','Frozen','Bakery','Household'];
+var CATS={pasta:'Pasta',taco:'Tacos & Mexican',soup:'Soups',chicken:'Chicken',pizza:'Pizza',grill:'Grill',slow:'Slow Cooker',beef:'Beef',veg:'Vegetarian',quick:'Quick 20-min'};
+/* 64 original starter recipes. Format: id, category, name, minutes, servings, cost per serving,
+   tags, ingredients [qty, unit, name, aisle], steps. */
+var RECIPES=[
+{id:'r1',cat:'pasta',name:'Creamy Garlic Chicken Pasta',time:30,serv:4,cost:2.10,tags:['kid-friendly'],ing:[['12','oz','penne pasta','Pantry'],['1','lb','chicken breast','Meat & Seafood'],['3','cloves','garlic','Produce'],['1','cup','heavy cream','Dairy & Eggs'],['1/2','cup','parmesan cheese','Dairy & Eggs'],['2','tbsp','olive oil','Pantry']],steps:['Boil the penne until tender, then drain.','Cook the chicken in olive oil until golden on both sides.','Add the garlic, then the cream and parmesan; stir until thick.','Toss the pasta in the sauce and serve.']},
+{id:'r2',cat:'pasta',name:'One-Pot Tomato Basil Pasta',time:25,serv:4,cost:1.20,tags:['vegetarian','one-pot','quick'],ing:[['12','oz','spaghetti','Pantry'],['1','can','crushed tomatoes','Pantry'],['3','cloves','garlic','Produce'],['1','cup','fresh basil','Produce'],['2','tbsp','olive oil','Pantry'],['1/2','cup','parmesan cheese','Dairy & Eggs']],steps:['Put the spaghetti, tomatoes, garlic and oil in one pot with 4 cups of water.','Simmer, stirring often, until the pasta is tender.','Stir in the basil and parmesan, then serve.']},
+{id:'r3',cat:'pasta',name:'Beef Bolognese Pasta',time:45,serv:4,cost:2.40,tags:[],ing:[['12','oz','spaghetti','Pantry'],['1','lb','ground beef','Meat & Seafood'],['1','can','crushed tomatoes','Pantry'],['1','','onion','Produce'],['2','cloves','garlic','Produce'],['1','tbsp','tomato paste','Pantry']],steps:['Brown the beef with the onion and garlic.','Stir in the tomatoes and tomato paste.','Simmer 25 minutes.','Serve over spaghetti.']},
+{id:'r4',cat:'pasta',name:'Lemon Butter Shrimp Pasta',time:25,serv:4,cost:3.10,tags:['quick'],ing:[['12','oz','linguine','Pantry'],['1','lb','shrimp','Meat & Seafood'],['4','tbsp','butter','Dairy & Eggs'],['2','cloves','garlic','Produce'],['1','','lemon','Produce'],['2','tbsp','parsley','Produce']],steps:['Boil the linguine until tender.','Cook the shrimp in butter and garlic.','Squeeze in the lemon and add parsley.','Toss with the pasta and serve.']},
+{id:'r5',cat:'pasta',name:'Veggie Alfredo Pasta',time:30,serv:4,cost:1.60,tags:['vegetarian','kid-friendly'],ing:[['12','oz','fettuccine','Pantry'],['2','cups','broccoli florets','Produce'],['1','cup','heavy cream','Dairy & Eggs'],['1/2','cup','parmesan cheese','Dairy & Eggs'],['2','cloves','garlic','Produce'],['1','cup','sliced carrots','Produce']],steps:['Boil the fettuccine; add the broccoli for the last 3 minutes.','Warm the cream with garlic.','Stir in the parmesan until smooth.','Toss the pasta and vegetables in the sauce.']},
+{id:'r6',cat:'pasta',name:'Spinach Ricotta Stuffed Shells',time:50,serv:4,cost:1.90,tags:['vegetarian'],ing:[['20','','jumbo pasta shells','Pantry'],['15','oz','ricotta cheese','Dairy & Eggs'],['2','cups','spinach','Produce'],['1','cup','mozzarella cheese','Dairy & Eggs'],['2','cups','marinara sauce','Pantry'],['1','','egg','Dairy & Eggs']],steps:['Boil the shells until just tender.','Mix ricotta, spinach, egg and half the mozzarella.','Fill the shells and place in a dish with sauce.','Top with the rest of the mozzarella and bake 25 minutes.']},
+{id:'r7',cat:'pasta',name:'Tuna Pasta Bake',time:40,serv:4,cost:1.70,tags:['kid-friendly'],ing:[['12','oz','penne pasta','Pantry'],['2','cans','tuna','Pantry'],['1','can','cream of mushroom soup','Pantry'],['1','cup','frozen peas','Frozen'],['1','cup','cheddar cheese','Dairy & Eggs'],['1/2','cup','bread crumbs','Pantry']],steps:['Boil the penne until tender.','Mix with tuna, soup, peas and half the cheese.','Top with the rest of the cheese and bread crumbs.','Bake 20 minutes until golden.']},
+{id:'r8',cat:'pasta',name:'Pesto Chicken Pasta',time:25,serv:4,cost:2.30,tags:['quick'],ing:[['12','oz','penne pasta','Pantry'],['1','lb','chicken breast','Meat & Seafood'],['1/2','cup','pesto sauce','Pantry'],['1','cup','cherry tomatoes','Produce'],['1/2','cup','parmesan cheese','Dairy & Eggs'],['2','tbsp','olive oil','Pantry']],steps:['Boil the penne until tender.','Cook the chicken in olive oil and slice it.','Toss the pasta with pesto, chicken and tomatoes.','Top with parmesan and serve.']},
+{id:'r9',cat:'pasta',name:'Sausage Rigatoni',time:35,serv:4,cost:2.00,tags:['one-pot'],ing:[['12','oz','rigatoni','Pantry'],['1','lb','Italian sausage','Meat & Seafood'],['2','cups','marinara sauce','Pantry'],['1','','bell pepper','Produce'],['1/2','cup','parmesan cheese','Dairy & Eggs'],['1','tbsp','olive oil','Pantry']],steps:['Brown the sausage with the pepper.','Stir in the sauce and simmer 10 minutes.','Boil the rigatoni and drain.','Toss together with parmesan and serve.']},
+{id:'r10',cat:'pasta',name:'Stovetop Mac and Cheese',time:20,serv:4,cost:1.10,tags:['vegetarian','kid-friendly','quick'],ing:[['12','oz','elbow macaroni','Pantry'],['2','cups','cheddar cheese','Dairy & Eggs'],['1','cup','milk','Dairy & Eggs'],['2','tbsp','butter','Dairy & Eggs'],['1','tbsp','flour','Pantry'],['1/2','tsp','mustard powder','Pantry']],steps:['Boil the macaroni until tender and drain.','Melt the butter, stir in the flour and milk.','Add the cheese and stir until smooth.','Fold in the macaroni and serve.']},
+{id:'r11',cat:'taco',name:'Beef Tacos',time:25,serv:4,cost:1.80,tags:['kid-friendly'],ing:[['1','lb','ground beef','Meat & Seafood'],['8','','taco shells','Pantry'],['1','packet','taco seasoning','Pantry'],['1','cup','shredded lettuce','Produce'],['1','cup','shredded cheese','Dairy & Eggs'],['1','cup','diced tomatoes','Produce']],steps:['Brown the beef and drain the fat.','Stir in the seasoning and a splash of water.','Warm the taco shells.','Fill with beef, lettuce, cheese and tomatoes.']},
+{id:'r12',cat:'taco',name:'Chicken Fajitas',time:25,serv:4,cost:2.00,tags:['quick'],ing:[['1','lb','chicken breast','Meat & Seafood'],['2','','bell peppers','Produce'],['1','','onion','Produce'],['8','','flour tortillas','Pantry'],['1','packet','fajita seasoning','Pantry'],['1','tbsp','olive oil','Pantry']],steps:['Slice the chicken, peppers and onion.','Cook in oil with the seasoning until the chicken is done.','Warm the tortillas.','Serve with the filling and your favorite toppings.']},
+{id:'r13',cat:'taco',name:'Veggie Black Bean Tacos',time:20,serv:4,cost:1.10,tags:['vegetarian','quick'],ing:[['2','cans','black beans','Pantry'],['8','','corn tortillas','Pantry'],['1','cup','corn kernels','Frozen'],['1','','avocado','Produce'],['1','cup','shredded cabbage','Produce'],['1','','lime','Produce']],steps:['Warm the beans with a pinch of cumin.','Warm the tortillas.','Fill with beans, corn, cabbage and avocado.','Squeeze lime over the top and serve.']},
+{id:'r14',cat:'taco',name:'Fish Tacos',time:25,serv:4,cost:2.60,tags:[],ing:[['1','lb','white fish fillets','Meat & Seafood'],['8','','corn tortillas','Pantry'],['1','cup','shredded cabbage','Produce'],['1/2','cup','sour cream','Dairy & Eggs'],['1','','lime','Produce'],['1','tsp','chili powder','Pantry'],['1/4','cup','cilantro','Produce']],steps:['Season the fish with chili powder and cook until flaky.','Warm the tortillas.','Mix the sour cream with lime juice.','Fill the tortillas with fish, cabbage, cilantro and sauce.']},
+{id:'r15',cat:'taco',name:'Chicken Quesadillas',time:20,serv:4,cost:1.90,tags:['kid-friendly','quick'],ing:[['2','cups','cooked chicken','Meat & Seafood'],['8','','flour tortillas','Pantry'],['2','cups','shredded cheese','Dairy & Eggs'],['1','','bell pepper','Produce'],['1/2','cup','salsa','Pantry'],['1','tbsp','butter','Dairy & Eggs']],steps:['Mix the chicken, pepper and cheese.','Fill half of each tortilla and fold.','Cook in butter until golden on both sides.','Cut into wedges and serve with salsa.']},
+{id:'r16',cat:'taco',name:'Burrito Bowls',time:30,serv:4,cost:2.20,tags:[],ing:[['1','lb','chicken breast','Meat & Seafood'],['2','cups','cooked rice','Pantry'],['1','can','black beans','Pantry'],['1','cup','corn kernels','Frozen'],['1','cup','diced tomatoes','Produce'],['1','','avocado','Produce'],['1/4','cup','cilantro','Produce']],steps:['Cook the chicken and slice it.','Warm the beans and corn.','Build bowls with rice, beans, corn and tomatoes.','Top with chicken, avocado and cilantro.']},
+{id:'r17',cat:'taco',name:'Enchilada Bake',time:45,serv:4,cost:2.00,tags:['kid-friendly'],ing:[['1','lb','ground beef','Meat & Seafood'],['10','','corn tortillas','Pantry'],['2','cups','enchilada sauce','Pantry'],['2','cups','shredded cheese','Dairy & Eggs'],['1','can','black beans','Pantry'],['1','','onion','Produce']],steps:['Brown the beef with the onion.','Layer tortillas, beef, beans, sauce and cheese in a dish.','Repeat the layers.','Bake 25 minutes until bubbly.']},
+{id:'r18',cat:'taco',name:'Taco Soup',time:30,serv:4,cost:1.40,tags:['one-pot'],ing:[['1','lb','ground beef','Meat & Seafood'],['1','can','black beans','Pantry'],['1','can','corn','Pantry'],['1','can','diced tomatoes','Pantry'],['1','packet','taco seasoning','Pantry'],['1','cup','shredded cheese','Dairy & Eggs']],steps:['Brown the beef and drain the fat.','Add the beans, corn, tomatoes and seasoning.','Simmer 20 minutes.','Serve with cheese on top.']},
+{id:'r19',cat:'soup',name:'Tomato Soup',time:30,serv:4,cost:0.90,tags:['vegetarian'],ing:[['2','cans','crushed tomatoes','Pantry'],['1','','onion','Produce'],['2','cloves','garlic','Produce'],['2','cups','vegetable broth','Pantry'],['1/2','cup','heavy cream','Dairy & Eggs'],['1','tbsp','olive oil','Pantry']],steps:['Cook the onion and garlic in oil until soft.','Add the tomatoes and broth.','Simmer 20 minutes, then blend until smooth.','Stir in the cream and serve.']},
+{id:'r20',cat:'soup',name:'Chicken Noodle Soup',time:40,serv:4,cost:1.30,tags:[],ing:[['2','cups','cooked chicken','Meat & Seafood'],['8','oz','egg noodles','Pantry'],['6','cups','chicken broth','Pantry'],['2','','carrots','Produce'],['2','stalks','celery','Produce'],['1','','onion','Produce']],steps:['Simmer the broth with onion, carrots and celery.','Add the noodles and cook until tender.','Stir in the chicken and heat through.','Season and serve.']},
+{id:'r21',cat:'soup',name:'Beef Stew',time:120,serv:4,cost:2.50,tags:['freezer-friendly'],ing:[['1.5','lb','beef stew meat','Meat & Seafood'],['4','','potatoes','Produce'],['3','','carrots','Produce'],['1','','onion','Produce'],['4','cups','beef broth','Pantry'],['2','tbsp','tomato paste','Pantry']],steps:['Brown the beef in a pot.','Add the vegetables, broth and tomato paste.','Simmer on low for 90 minutes.','Season and serve when the beef is tender.']},
+{id:'r22',cat:'soup',name:'Lentil Soup',time:35,serv:4,cost:0.80,tags:['vegetarian','one-pot'],ing:[['2','cups','dried lentils','Pantry'],['1','','onion','Produce'],['2','','carrots','Produce'],['2','cloves','garlic','Produce'],['6','cups','vegetable broth','Pantry'],['1','can','diced tomatoes','Pantry']],steps:['Cook the onion, carrots and garlic in oil.','Add the lentils, broth and tomatoes.','Simmer 25 minutes until the lentils are soft.','Season and serve.']},
+{id:'r23',cat:'soup',name:'Potato Leek Soup',time:35,serv:4,cost:1.00,tags:['vegetarian'],ing:[['4','','potatoes','Produce'],['2','','leeks','Produce'],['4','cups','vegetable broth','Pantry'],['1/2','cup','heavy cream','Dairy & Eggs'],['2','tbsp','butter','Dairy & Eggs'],['1','tsp','salt','Pantry']],steps:['Cook the leeks in butter until soft.','Add the potatoes and broth.','Simmer 20 minutes, then blend until smooth.','Stir in the cream and serve.']},
+{id:'r24',cat:'soup',name:'Minestrone',time:40,serv:4,cost:1.10,tags:['vegetarian','one-pot'],ing:[['1','can','kidney beans','Pantry'],['1','can','diced tomatoes','Pantry'],['1','cup','small pasta','Pantry'],['2','','carrots','Produce'],['1','','zucchini','Produce'],['6','cups','vegetable broth','Pantry']],steps:['Simmer the broth with carrots and zucchini.','Add the beans, tomatoes and pasta.','Cook until the pasta is tender.','Serve with parmesan on top.']},
+{id:'r25',cat:'soup',name:'White Bean Chicken Chili',time:35,serv:4,cost:1.60,tags:['one-pot'],ing:[['2','cups','cooked chicken','Meat & Seafood'],['2','cans','white beans','Pantry'],['4','cups','chicken broth','Pantry'],['1','can','green chilies','Pantry'],['1','tsp','cumin','Pantry'],['1','','onion','Produce']],steps:['Cook the onion until soft.','Add the beans, broth, chilies and cumin.','Simmer 20 minutes.','Stir in the chicken and heat through.']},
+{id:'r26',cat:'soup',name:'Corn Chowder',time:30,serv:4,cost:1.20,tags:['vegetarian'],ing:[['3','cups','corn kernels','Frozen'],['3','','potatoes','Produce'],['1','','onion','Produce'],['2','cups','milk','Dairy & Eggs'],['2','tbsp','butter','Dairy & Eggs'],['1/2','cup','heavy cream','Dairy & Eggs']],steps:['Cook the onion in butter until soft.','Add the potatoes and milk.','Simmer until the potatoes are tender.','Stir in the corn and cream, then serve.']},
+{id:'r27',cat:'chicken',name:'Lemon Herb Roast Chicken',time:60,serv:4,cost:2.00,tags:[],ing:[['1','whole','chicken','Meat & Seafood'],['1','','lemon','Produce'],['3','cloves','garlic','Produce'],['2','tbsp','olive oil','Pantry'],['1','tsp','dried thyme','Pantry'],['1','tsp','salt','Pantry']],steps:['Rub the chicken with oil, thyme and salt.','Stuff the lemon and garlic inside.','Roast at 400°F for 50 minutes.','Rest 10 minutes, then carve.']},
+{id:'r28',cat:'chicken',name:'Honey Garlic Chicken Thighs',time:30,serv:4,cost:1.90,tags:['kid-friendly'],ing:[['2','lb','chicken thighs','Meat & Seafood'],['1/4','cup','honey','Pantry'],['3','cloves','garlic','Produce'],['2','tbsp','soy sauce','Pantry'],['1','tbsp','olive oil','Pantry'],['1','tsp','ginger','Produce']],steps:['Mix the honey, garlic, soy sauce and ginger.','Brown the thighs in oil.','Pour the sauce over and simmer 15 minutes.','Serve with rice.']},
+{id:'r29',cat:'chicken',name:'Chicken Stir-Fry',time:20,serv:4,cost:2.10,tags:['quick'],ing:[['1','lb','chicken breast','Meat & Seafood'],['2','cups','broccoli florets','Produce'],['1','','bell pepper','Produce'],['3','tbsp','soy sauce','Pantry'],['1','tbsp','sesame oil','Pantry'],['2','cups','cooked rice','Pantry']],steps:['Cook the chicken in sesame oil.','Add the broccoli and pepper.','Stir in the soy sauce and cook 3 minutes.','Serve over rice.']},
+{id:'r30',cat:'chicken',name:'BBQ Chicken Drumsticks',time:45,serv:4,cost:1.70,tags:['kid-friendly'],ing:[['2','lb','chicken drumsticks','Meat & Seafood'],['1','cup','barbecue sauce','Pantry'],['1','tsp','garlic powder','Pantry'],['1','tsp','chili powder','Pantry'],['1','tbsp','olive oil','Pantry'],['1','tsp','salt','Pantry']],steps:['Rub the drumsticks with oil and spices.','Bake at 400°F for 30 minutes.','Brush with barbecue sauce.','Bake 10 more minutes until sticky.']},
+{id:'r31',cat:'chicken',name:'Chicken Curry',time:35,serv:4,cost:1.80,tags:['spicy'],ing:[['1','lb','chicken breast','Meat & Seafood'],['1','can','coconut milk','Pantry'],['2','tbsp','curry powder','Pantry'],['1','','onion','Produce'],['2','cloves','garlic','Produce'],['2','cups','cooked rice','Pantry']],steps:['Cook the onion and garlic until soft.','Add the chicken and curry powder.','Pour in the coconut milk and simmer 20 minutes.','Serve over rice.']},
+{id:'r32',cat:'chicken',name:'Baked Parmesan Chicken',time:35,serv:4,cost:2.20,tags:['kid-friendly'],ing:[['4','','chicken breasts','Meat & Seafood'],['1','cup','bread crumbs','Pantry'],['1/2','cup','parmesan cheese','Dairy & Eggs'],['1','','egg','Dairy & Eggs'],['1','cup','marinara sauce','Pantry'],['1','cup','mozzarella cheese','Dairy & Eggs']],steps:['Dip the chicken in egg, then bread crumbs and parmesan.','Bake at 400°F for 25 minutes.','Top with sauce and mozzarella.','Bake 5 more minutes until melted.']},
+{id:'r33',cat:'chicken',name:'Chicken Fried Rice',time:20,serv:4,cost:1.60,tags:['quick'],ing:[['2','cups','cooked chicken','Meat & Seafood'],['3','cups','cooked rice','Pantry'],['2','','eggs','Dairy & Eggs'],['1','cup','frozen peas and carrots','Frozen'],['3','tbsp','soy sauce','Pantry'],['1','tbsp','sesame oil','Pantry']],steps:['Scramble the eggs and set aside.','Cook the chicken and vegetables in sesame oil.','Add the rice and soy sauce.','Stir in the eggs and serve.']},
+{id:'r34',cat:'chicken',name:'Teriyaki Chicken',time:25,serv:4,cost:2.00,tags:['kid-friendly'],ing:[['1','lb','chicken breast','Meat & Seafood'],['1/3','cup','soy sauce','Pantry'],['2','tbsp','honey','Pantry'],['1','tbsp','rice vinegar','Pantry'],['1','clove','garlic','Produce'],['2','cups','cooked rice','Pantry']],steps:['Mix the soy sauce, honey, vinegar and garlic.','Cook the chicken until golden.','Pour in the sauce and simmer until thick.','Slice and serve over rice.']},
+{id:'r35',cat:'pizza',name:'Pepperoni Pizza',time:30,serv:4,cost:1.60,tags:['kid-friendly'],ing:[['1','','pizza dough','Bakery'],['1','cup','pizza sauce','Pantry'],['2','cups','mozzarella cheese','Dairy & Eggs'],['20','slices','pepperoni','Meat & Seafood'],['1','tbsp','olive oil','Pantry'],['1','tsp','oregano','Pantry']],steps:['Stretch the dough on a pan.','Spread the sauce and cheese.','Add the pepperoni and oregano.','Bake at 450°F for 12 minutes.']},
+{id:'r36',cat:'pizza',name:'Veggie Flatbread Pizza',time:20,serv:4,cost:1.50,tags:['vegetarian','quick'],ing:[['4','','flatbreads','Bakery'],['1','cup','pizza sauce','Pantry'],['1','cup','mozzarella cheese','Dairy & Eggs'],['1','','bell pepper','Produce'],['1','cup','mushrooms','Produce'],['1','cup','spinach','Produce']],steps:['Spread sauce on the flatbreads.','Add cheese, pepper, mushrooms and spinach.','Bake at 425°F for 10 minutes.','Slice and serve.']},
+{id:'r37',cat:'pizza',name:'BBQ Chicken Pizza',time:25,serv:4,cost:1.90,tags:['kid-friendly'],ing:[['1','','pizza dough','Bakery'],['1/2','cup','barbecue sauce','Pantry'],['2','cups','cooked chicken','Meat & Seafood'],['2','cups','mozzarella cheese','Dairy & Eggs'],['1/2','','red onion','Produce'],['1','cup','corn kernels','Frozen']],steps:['Stretch the dough on a pan.','Spread barbecue sauce and cheese.','Add the chicken, onion and corn.','Bake at 450°F for 12 minutes.']},
+{id:'r38',cat:'pizza',name:'Margherita Pizza',time:25,serv:4,cost:1.40,tags:['vegetarian'],ing:[['1','','pizza dough','Bakery'],['1','cup','pizza sauce','Pantry'],['8','oz','fresh mozzarella','Dairy & Eggs'],['1','cup','fresh basil','Produce'],['2','tbsp','olive oil','Pantry'],['1','tsp','salt','Pantry']],steps:['Stretch the dough on a pan.','Spread the sauce and mozzarella.','Bake at 450°F for 12 minutes.','Top with basil and olive oil.']},
+{id:'r39',cat:'grill',name:'Grilled Chicken Skewers',time:25,serv:4,cost:2.10,tags:[],ing:[['1','lb','chicken breast','Meat & Seafood'],['2','','bell peppers','Produce'],['1','','onion','Produce'],['2','tbsp','olive oil','Pantry'],['1','tsp','garlic powder','Pantry'],['1','','lemon','Produce']],steps:['Cut the chicken and vegetables into chunks.','Thread onto skewers and brush with oil.','Grill 10 minutes, turning often.','Squeeze lemon over the top and serve.']},
+{id:'r40',cat:'grill',name:'Grilled Salmon',time:20,serv:4,cost:3.40,tags:[],ing:[['4','','salmon fillets','Meat & Seafood'],['2','tbsp','olive oil','Pantry'],['1','','lemon','Produce'],['1','tsp','dill','Pantry'],['1','tsp','salt','Pantry'],['1','tsp','pepper','Pantry']],steps:['Rub the fillets with oil, salt and pepper.','Grill skin-side down for 5 minutes.','Flip and grill 3 more minutes.','Top with lemon and dill.']},
+{id:'r41',cat:'grill',name:'Grilled Steak',time:25,serv:4,cost:3.80,tags:[],ing:[['4','','steak','Meat & Seafood'],['2','tbsp','olive oil','Pantry'],['2','cloves','garlic','Produce'],['1','tsp','salt','Pantry'],['1','tsp','pepper','Pantry'],['2','tbsp','butter','Dairy & Eggs']],steps:['Rub the steaks with oil, salt and pepper.','Grill 4 minutes per side.','Rest 5 minutes.','Top with garlic butter and serve.']},
+{id:'r42',cat:'grill',name:'Grilled Veggie Skewers',time:20,serv:4,cost:1.30,tags:['vegetarian'],ing:[['2','','zucchini','Produce'],['2','','bell peppers','Produce'],['1','','red onion','Produce'],['1','cup','cherry tomatoes','Produce'],['2','tbsp','olive oil','Pantry'],['1','tsp','oregano','Pantry']],steps:['Cut the vegetables into chunks.','Thread onto skewers and brush with oil.','Grill 8 minutes, turning often.','Season with oregano and serve.']},
+{id:'r43',cat:'grill',name:'Grilled Pork Chops',time:25,serv:4,cost:2.40,tags:[],ing:[['4','','pork chops','Meat & Seafood'],['2','tbsp','olive oil','Pantry'],['1','tsp','garlic powder','Pantry'],['1','tsp','chili powder','Pantry'],['1','tsp','salt','Pantry'],['1','','apple','Produce']],steps:['Rub the chops with oil and spices.','Grill 5 minutes per side.','Rest 5 minutes.','Serve with sliced apple on the side.']},
+{id:'r44',cat:'grill',name:'Grilled Shrimp Skewers',time:15,serv:4,cost:3.00,tags:['quick'],ing:[['1','lb','shrimp','Meat & Seafood'],['2','tbsp','olive oil','Pantry'],['2','cloves','garlic','Produce'],['1','','lemon','Produce'],['1','tsp','chili powder','Pantry'],['1','tsp','salt','Pantry']],steps:['Toss the shrimp with oil, garlic and chili powder.','Thread onto skewers.','Grill 2 minutes per side.','Squeeze lemon over the top and serve.']},
+{id:'r45',cat:'slow',name:'Slow Cooker Beef Stew',time:480,serv:4,cost:2.40,tags:['slow-cooker','freezer-friendly'],ing:[['1.5','lb','beef stew meat','Meat & Seafood'],['4','','potatoes','Produce'],['3','','carrots','Produce'],['1','','onion','Produce'],['4','cups','beef broth','Pantry'],['2','tbsp','tomato paste','Pantry']],steps:['Put everything in the slow cooker.','Cook on low for 8 hours.','Stir and season.','Serve when the beef is tender.']},
+{id:'r46',cat:'slow',name:'Slow Cooker Chicken Soup',time:360,serv:4,cost:1.40,tags:['slow-cooker'],ing:[['1','lb','chicken breast','Meat & Seafood'],['6','cups','chicken broth','Pantry'],['3','','carrots','Produce'],['2','stalks','celery','Produce'],['1','','onion','Produce'],['8','oz','egg noodles','Pantry']],steps:['Put the chicken, broth and vegetables in the slow cooker.','Cook on low for 6 hours.','Shred the chicken and return it to the pot.','Stir in the noodles and cook 20 more minutes.']},
+{id:'r47',cat:'slow',name:'Slow Cooker Pulled Chicken',time:300,serv:4,cost:1.80,tags:['slow-cooker','kid-friendly'],ing:[['2','lb','chicken breast','Meat & Seafood'],['1','cup','barbecue sauce','Pantry'],['1','tbsp','brown sugar','Pantry'],['1','tsp','garlic powder','Pantry'],['1','tsp','onion powder','Pantry'],['8','','buns','Bakery']],steps:['Put the chicken and sauce in the slow cooker.','Cook on low for 5 hours.','Shred with two forks.','Serve on buns.']},
+{id:'r48',cat:'slow',name:'Slow Cooker Chili',time:360,serv:4,cost:1.50,tags:['slow-cooker','freezer-friendly'],ing:[['1','lb','ground beef','Meat & Seafood'],['2','cans','kidney beans','Pantry'],['1','can','diced tomatoes','Pantry'],['1','','onion','Produce'],['2','tbsp','chili powder','Pantry'],['1','tsp','cumin','Pantry']],steps:['Brown the beef and drain the fat.','Put everything in the slow cooker.','Cook on low for 6 hours.','Serve with your favorite toppings.']},
+{id:'r49',cat:'slow',name:'Slow Cooker Pork Carnitas',time:420,serv:4,cost:2.20,tags:['slow-cooker'],ing:[['2','lb','pork shoulder','Meat & Seafood'],['1','','onion','Produce'],['3','cloves','garlic','Produce'],['1','','orange','Produce'],['1','tsp','cumin','Pantry'],['8','','flour tortillas','Pantry']],steps:['Put the pork, onion, garlic and orange in the slow cooker.','Cook on low for 7 hours.','Shred the pork.','Serve in tortillas.']},
+{id:'r50',cat:'slow',name:'Slow Cooker Vegetable Curry',time:300,serv:4,cost:1.30,tags:['vegetarian','slow-cooker'],ing:[['2','cups','chickpeas','Pantry'],['1','can','coconut milk','Pantry'],['2','','sweet potatoes','Produce'],['1','','onion','Produce'],['2','tbsp','curry powder','Pantry'],['2','cups','cooked rice','Pantry']],steps:['Put the chickpeas, sweet potatoes, onion and curry powder in the slow cooker.','Pour in the coconut milk.','Cook on low for 5 hours.','Serve over rice.']},
+{id:'r51',cat:'slow',name:'Slow Cooker Pot Roast',time:480,serv:4,cost:2.60,tags:['slow-cooker'],ing:[['2','lb','beef chuck roast','Meat & Seafood'],['4','','potatoes','Produce'],['3','','carrots','Produce'],['1','','onion','Produce'],['2','cups','beef broth','Pantry'],['1','tsp','thyme','Pantry']],steps:['Put everything in the slow cooker.','Cook on low for 8 hours.','Slice the roast.','Serve with the vegetables and broth.']},
+{id:'r52',cat:'beef',name:'Beef Stir-Fry',time:20,serv:4,cost:2.30,tags:['quick'],ing:[['1','lb','beef sirloin','Meat & Seafood'],['2','cups','broccoli florets','Produce'],['1','','bell pepper','Produce'],['3','tbsp','soy sauce','Pantry'],['1','tbsp','sesame oil','Pantry'],['2','cups','cooked rice','Pantry']],steps:['Slice the beef thin.','Cook in sesame oil until browned.','Add the vegetables and soy sauce.','Serve over rice.']},
+{id:'r53',cat:'beef',name:'Meatloaf',time:60,serv:4,cost:1.90,tags:['kid-friendly'],ing:[['1.5','lb','ground beef','Meat & Seafood'],['1','cup','bread crumbs','Pantry'],['1','','egg','Dairy & Eggs'],['1','','onion','Produce'],['1/2','cup','ketchup','Pantry'],['1','tsp','garlic powder','Pantry']],steps:['Mix the beef, crumbs, egg, onion and spices.','Shape into a loaf in a pan.','Spread ketchup on top.','Bake at 375°F for 50 minutes.']},
+{id:'r54',cat:'beef',name:'Sloppy Joes',time:25,serv:4,cost:1.60,tags:['kid-friendly'],ing:[['1','lb','ground beef','Meat & Seafood'],['1','can','tomato sauce','Pantry'],['1','tbsp','brown sugar','Pantry'],['1','tsp','mustard','Pantry'],['1','','onion','Produce'],['4','','buns','Bakery']],steps:['Brown the beef with the onion.','Stir in the sauce, sugar and mustard.','Simmer 10 minutes.','Spoon onto buns.']},
+{id:'r55',cat:'beef',name:"Shepherd's Pie",time:55,serv:4,cost:2.10,tags:['kid-friendly'],ing:[['1','lb','ground beef','Meat & Seafood'],['4','cups','mashed potatoes','Produce'],['1','cup','frozen peas and carrots','Frozen'],['1','','onion','Produce'],['2','tbsp','tomato paste','Pantry'],['1','cup','beef broth','Pantry']],steps:['Brown the beef with the onion.','Stir in the paste, broth and vegetables.','Spread in a dish and top with mashed potatoes.','Bake 25 minutes until golden.']},
+{id:'r56',cat:'beef',name:'Beef and Broccoli',time:25,serv:4,cost:2.40,tags:['quick'],ing:[['1','lb','beef sirloin','Meat & Seafood'],['3','cups','broccoli florets','Produce'],['1/3','cup','soy sauce','Pantry'],['2','tbsp','brown sugar','Pantry'],['1','tbsp','sesame oil','Pantry'],['2','cups','cooked rice','Pantry']],steps:['Slice the beef thin.','Cook in sesame oil until browned.','Add the broccoli and sauce.','Serve over rice.']},
+{id:'r57',cat:'veg',name:'Veggie Stir-Fry',time:20,serv:4,cost:1.30,tags:['vegetarian','quick'],ing:[['2','cups','broccoli florets','Produce'],['1','','bell pepper','Produce'],['1','cup','snap peas','Produce'],['1','','carrot','Produce'],['3','tbsp','soy sauce','Pantry'],['2','cups','cooked rice','Pantry']],steps:['Heat oil in a pan.','Stir-fry the vegetables until crisp-tender.','Add the soy sauce.','Serve over rice.']},
+{id:'r58',cat:'veg',name:'Chickpea Curry',time:30,serv:4,cost:1.20,tags:['vegetarian','spicy'],ing:[['2','cans','chickpeas','Pantry'],['1','can','coconut milk','Pantry'],['1','','onion','Produce'],['2','cloves','garlic','Produce'],['2','tbsp','curry powder','Pantry'],['2','cups','cooked rice','Pantry']],steps:['Cook the onion and garlic until soft.','Add the curry powder and chickpeas.','Pour in the coconut milk and simmer 15 minutes.','Serve over rice.']},
+{id:'r59',cat:'veg',name:'Stuffed Peppers',time:45,serv:4,cost:1.50,tags:['vegetarian'],ing:[['4','','bell peppers','Produce'],['2','cups','cooked rice','Pantry'],['1','can','black beans','Pantry'],['1','cup','corn kernels','Frozen'],['1','cup','shredded cheese','Dairy & Eggs'],['1','cup','salsa','Pantry']],steps:['Cut the tops off the peppers.','Mix the rice, beans, corn and half the cheese.','Fill the peppers and top with cheese.','Bake at 375°F for 30 minutes.']},
+{id:'r60',cat:'veg',name:'Mushroom Risotto',time:40,serv:4,cost:1.70,tags:['vegetarian'],ing:[['1.5','cups','arborio rice','Pantry'],['2','cups','mushrooms','Produce'],['6','cups','vegetable broth','Pantry'],['1/2','cup','parmesan cheese','Dairy & Eggs'],['1','','onion','Produce'],['2','tbsp','butter','Dairy & Eggs']],steps:['Cook the onion and mushrooms in butter.','Add the rice and stir for 1 minute.','Add broth a little at a time, stirring often.','Stir in the parmesan and serve.']},
+{id:'r61',cat:'veg',name:'Bean and Cheese Burritos',time:20,serv:4,cost:1.00,tags:['vegetarian','kid-friendly','quick'],ing:[['2','cans','refried beans','Pantry'],['4','','flour tortillas','Pantry'],['2','cups','shredded cheese','Dairy & Eggs'],['1','cup','salsa','Pantry'],['1','cup','cooked rice','Pantry'],['1','','avocado','Produce']],steps:['Warm the beans and rice.','Fill each tortilla with beans, rice and cheese.','Roll up tightly.','Serve with salsa and avocado.']},
+{id:'r62',cat:'quick',name:'Garlic Butter Shrimp',time:15,serv:4,cost:3.20,tags:['quick'],ing:[['1','lb','shrimp','Meat & Seafood'],['4','tbsp','butter','Dairy & Eggs'],['3','cloves','garlic','Produce'],['1','','lemon','Produce'],['2','tbsp','parsley','Produce'],['1','tsp','chili powder','Pantry']],steps:['Melt the butter with garlic.','Cook the shrimp 2 minutes per side.','Squeeze in the lemon.','Top with parsley and serve.']},
+{id:'r63',cat:'quick',name:'Egg Fried Rice',time:15,serv:4,cost:0.90,tags:['vegetarian','quick'],ing:[['3','cups','cooked rice','Pantry'],['3','','eggs','Dairy & Eggs'],['1','cup','frozen peas and carrots','Frozen'],['3','tbsp','soy sauce','Pantry'],['1','tbsp','sesame oil','Pantry'],['2','','green onions','Produce']],steps:['Scramble the eggs and set aside.','Stir-fry the vegetables in sesame oil.','Add the rice and soy sauce.','Stir in the eggs and green onions.']},
+{id:'r64',cat:'quick',name:'Caprese Chicken Skillet',time:20,serv:4,cost:2.30,tags:['quick'],ing:[['4','','chicken breasts','Meat & Seafood'],['2','cups','cherry tomatoes','Produce'],['8','oz','fresh mozzarella','Dairy & Eggs'],['1/2','cup','fresh basil','Produce'],['2','tbsp','olive oil','Pantry'],['2','cloves','garlic','Produce']],steps:['Cook the chicken in oil until golden.','Add the tomatoes and garlic.','Top with mozzarella and cover until melted.','Scatter basil over the top and serve.']}
+];
+
+function sampleData(){
+  return {
+    week:[
+      {dinner:'r1',breakfast:'Oatmeal with berries',lunch:'Turkey and cheese sandwich',eatOut:false,leftovers:false},
+      {dinner:'r11',breakfast:'',lunch:'Leftover tacos',eatOut:false,leftovers:false},
+      {dinner:'r19',breakfast:'Scrambled eggs and toast',lunch:'',eatOut:false,leftovers:false},
+      {dinner:'r27',breakfast:'',lunch:'',eatOut:false,leftovers:false},
+      {dinner:'r35',breakfast:'',lunch:'',eatOut:false,leftovers:false},
+      {dinner:'r40',breakfast:'',lunch:'',eatOut:false,leftovers:false},
+      {dinner:'r45',breakfast:'',lunch:'',eatOut:false,leftovers:false}
+    ],
+    members:[
+      {id:'m1',name:'Sarah',notes:'No cilantro'},
+      {id:'m2',name:'Tom',notes:'Peanut allergy'},
+      {id:'m3',name:'Ella',notes:'Vegetarian'},
+      {id:'m4',name:'Max',notes:'No mushrooms'}
+    ],
+    kitchen:[
+      {id:'k1',name:'Cooked rice',qty:'2 cups',note:'Use by Thursday'},
+      {id:'k2',name:'Roast chicken (leftover)',qty:'1 lb',note:'Use by Wednesday'},
+      {id:'k3',name:'Tomato sauce',qty:'1 jar',note:'Open — use this week'},
+      {id:'k4',name:'Frozen peas',qty:'1 bag',note:'Freezer'}
+    ],
+    themeNights:['Pasta','Taco','Soup','Chicken','Pizza','Grill','Slow Cooker'],
+    budget:120,
+    tonight:null,
+    customRecipes:[],
+    customShop:[],
+    shopChecked:{},
+    shopQty:{},
+    currency:'USD',textSize:2,easyFont:false,hideAmounts:false,
+    lastBackup:null,dark:false,setupDone:false
+  };
+}
+var S;
+S=sampleData();
+if(!S||!Array.isArray(S.week)||S.week.length!==7)S=sampleData();
+if(!Array.isArray(S.members))S.members=sampleData().members;
+if(!Array.isArray(S.kitchen))S.kitchen=sampleData().kitchen;
+if(!Array.isArray(S.themeNights)||S.themeNights.length!==7)S.themeNights=sampleData().themeNights;
+if(!Array.isArray(S.customRecipes))S.customRecipes=[];
+if(!Array.isArray(S.customShop))S.customShop=[];
+if(!S.shopChecked)S.shopChecked={};
+if(!S.shopQty)S.shopQty={};
+if(typeof S.budget!=='number')S.budget=120;
+function save(){}
+function allRecipes(){return RECIPES.concat(S.customRecipes);}
+function recipeById(id){
+  if(!id)return null;
+  var list=allRecipes();
+  for(var i=0;i<list.length;i++){if(list[i].id===id)return list[i];}
+  return null;
+}
+function kitchenById(id){
+  for(var i=0;i<S.kitchen.length;i++){if(S.kitchen[i].id===id)return S.kitchen[i];}
+  return null;
+}
+function money(n){
+  if(S.hideAmounts)return '••••';
+  var sym=SYM[S.currency]||'$';
+  return sym+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function parseQty(q){
+  if(q==null)return null;
+  var s=String(q).trim();
+  if(!s)return null;
+  var m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+  if(m)return parseInt(m[1],10)+parseInt(m[2],10)/parseInt(m[3],10);
+  m=s.match(/^(\d+)\/(\d+)$/);
+  if(m)return parseInt(m[1],10)/parseInt(m[2],10);
+  var n=parseFloat(s);
+  return isNaN(n)?null:n;
+}
+function formatQty(n){
+  if(n==null||isNaN(n))return '';
+  var r=Math.round(n*100)/100;
+  var fracs=[[0.25,'1/4'],[0.33,'1/3'],[0.5,'1/2'],[0.67,'2/3'],[0.75,'3/4']];
+  var whole=Math.floor(r), rem=r-whole;
+  for(var i=0;i<fracs.length;i++){
+    if(Math.abs(rem-fracs[i][0])<0.02){
+      if(whole===0)return fracs[i][1];
+      return whole+' '+fracs[i][1];
+    }
+  }
+  if(Math.abs(rem)<0.01)return String(whole);
+  return String(r);
+}
+function scaleQty(qty, factor){
+  var n=parseQty(qty);
+  if(n===null)return qty;
+  return formatQty(n*factor);
+}
+function fmtTime(min){
+  if(min<60)return min+' min';
+  var h=Math.floor(min/60), m=min%60;
+  return m?h+' hr '+m+' min':h+' hr';
+}
+function themeCat(theme){
+  var t=String(theme||'').toLowerCase();
+  if(t.indexOf('pasta')>=0)return 'pasta';
+  if(t.indexOf('taco')>=0)return 'taco';
+  if(t.indexOf('soup')>=0)return 'soup';
+  if(t.indexOf('chicken')>=0)return 'chicken';
+  if(t.indexOf('pizza')>=0)return 'pizza';
+  if(t.indexOf('grill')>=0)return 'grill';
+  if(t.indexOf('slow')>=0)return 'slow';
+  if(t.indexOf('beef')>=0)return 'beef';
+  if(t.indexOf('veg')>=0)return 'veg';
+  if(t.indexOf('quick')>=0)return 'quick';
+  return null;
+}
+function wordHit(nm,w){
+  if(nm.indexOf(w)>=0)return true;
+  if(w.length>3&&w.slice(-1)==='s'&&nm.indexOf(w.slice(0,-1))>=0)return true;
+  return false;
+}
+function clashReasons(recipe, member){
+  var notes=String(member.notes||'').toLowerCase();
+  var out=[];
+  if(!notes||!recipe)return out;
+  if(notes.indexOf('vegetarian')>=0&&recipe.tags.indexOf('vegetarian')<0)out.push('not vegetarian');
+  var words=notes.split(/[^a-z]+/).filter(function(w){return w.length>=3&&w!=='vegetarian'&&w!=='allergy';});
+  recipe.ing.forEach(function(g){
+    var nm=String(g[2]).toLowerCase();
+    words.forEach(function(w){
+      if(wordHit(nm,w)&&out.indexOf('has '+g[2].toLowerCase())<0)out.push('has '+g[2].toLowerCase());
+    });
+  });
+  return out;
+}
+function clashesWithAnyone(recipe){
+  return S.members.some(function(m){return clashReasons(recipe,m).length>0;});
+}
+function todayIdx(){return (new Date().getDay()+6)%7;}
+function weekCost(){
+  var total=0, count=0;
+  S.week.forEach(function(d){
+    if(d&&d.dinner){
+      var r=recipeById(d.dinner);
+      if(r){total+=r.cost*r.serv;count++;}
+    }
+  });
+  return {total:total,count:count};
+}
+function buildShopping(){
+  var map={};
+  S.week.forEach(function(d){
+    if(!d||!d.dinner)return;
+    var r=recipeById(d.dinner);
+    if(!r)return;
+    r.ing.forEach(function(g){
+      var key=String(g[2]).toLowerCase()+'|'+g[1];
+      if(!map[key])map[key]={name:g[2],unit:g[1],qty:0,aisle:g[3]||'Pantry',numeric:true};
+      var q=parseQty(g[0]);
+      if(q===null){map[key].numeric=false;}
+      else map[key].qty+=q;
+    });
+  });
+  var rows=[];
+  Object.keys(map).forEach(function(k){
+    var it=map[k];
+    var qty=S.shopQty[k]!=null?S.shopQty[k]:it.qty;
+    rows.push({key:k,name:it.name,unit:it.unit,qty:qty,aisle:it.aisle,numeric:it.numeric,custom:false});
+  });
+  S.customShop.forEach(function(c){
+    rows.push({key:'c:'+c.id,name:c.name,unit:c.unit,qty:c.qty,aisle:c.aisle,numeric:true,custom:true,id:c.id});
+  });
+  return rows;
+}
+function fillWeek(){
+  var used={};
+  S.week.forEach(function(d){if(d&&d.dinner)used[d.dinner]=1;});
+  var filled=0;
+  S.week.forEach(function(d,di){
+    if(!d)d=S.week[di]={dinner:null,breakfast:'',lunch:'',eatOut:false,leftovers:false};
+    if(d.dinner)return;
+    var cat=themeCat(S.themeNights[di]);
+    var pool=allRecipes().filter(function(r){return !used[r.id]&&(!cat||r.cat===cat)&&!clashesWithAnyone(r);});
+    if(!pool.length)pool=allRecipes().filter(function(r){return !used[r.id]&&(!cat||r.cat===cat);});
+    if(!pool.length)pool=allRecipes().filter(function(r){return !used[r.id]&&!clashesWithAnyone(r);});
+    if(!pool.length)pool=allRecipes().filter(function(r){return !used[r.id];});
+    if(!pool.length)return;
+    var pick=pool[Math.floor(Math.random()*pool.length)];
+    d.dinner=pick.id;d.eatOut=false;d.leftovers=false;used[pick.id]=1;filled++;
+  });
+  save();render();
+  return filled;
+}
+function effTonight(){
+  var idx=todayIdx();
+  var today=new Date().toDateString();
+  var t=S.tonight;
+  if(!t||t.date!==today){
+    t={date:today,eating:S.members.map(function(m){return m.id;}),change:null,recipeId:null,leftoverId:null,note:''};
+    S.tonight=t;save();
+  }
+  t.eating=(t.eating||[]).filter(function(id){return S.members.some(function(m){return m.id===id;});});
+  var slot=S.week[idx]||{};
+  var out={idx:idx,eating:t.eating,change:t.change,note:t.note,mode:'none',recipe:null,leftover:null};
+  if(t.change==='eatout'){out.mode='eatout';}
+  else if(t.change==='leftovers'&&t.leftoverId){out.mode='leftovers';out.leftover=kitchenById(t.leftoverId);}
+  else if(t.change==='swap'&&t.recipeId){out.mode='recipe';out.recipe=recipeById(t.recipeId);}
+  else if(slot.eatOut){out.mode='eatout';}
+  else if(slot.leftovers){out.mode='leftovers';out.leftover=S.kitchen[0]||null;}
+  else if(slot.dinner){out.mode='recipe';out.recipe=recipeById(slot.dinner);}
+  return out;
+}
+function tonightFlags(recipe){
+  var flags=[];
+  if(!recipe)return flags;
+  var t=effTonight();
+  S.members.forEach(function(m){
+    if(t.eating.indexOf(m.id)<0)return;
+    var rs=clashReasons(recipe,m);
+    if(rs.length)flags.push(m.name+': '+rs.join(', '));
+  });
+  return flags;
+}
+
+var curView='tonight';
+var recipeFilter={q:'',cat:'all'};
+var detailId=null, detailServ=null;
+var cookState={id:null,step:0};
+var timerId=null, timerLeft=0, timerRunning=false;
+var pickDay=null, pickMode='week';
+var pickFilter={q:'',cat:'all'};
+var jarPick=null;
+var jarTimer=null;
+var TITLES={tonight:'Tonight',week:'Week plan',shopping:'Shopping list',recipes:'Recipes',kitchen:'Use it first',household:'Household',settings:'Settings',detail:'Recipe',cook:'Cook Mode'};
+
+function render(){
+  document.body.className='t'+S.textSize+(S.easyFont?' easy':'');
+  applyDarkUI();
+  document.getElementById('setCurrency').value=S.currency;
+  document.getElementById('btnEasy').textContent='Easy-read font: '+(S.easyFont?'on':'off');
+  document.getElementById('btnHide').textContent='Hide amounts: '+(S.hideAmounts?'on':'off');
+  renderTonight();renderWeek();renderShopping();renderRecipes();renderKitchen();renderHousehold();renderSettings();renderPrint();
+  var tt=document.getElementById('topTitle');if(tt)tt.textContent=TITLES[curView]||'Tonight';
+}
+function applyDarkUI(){
+  document.body.classList.toggle('dark',!!S.dark);
+  var b=document.getElementById('btnDark');if(b)b.textContent=S.dark?'Night mode: on':'Night mode: off';
+  var md=document.getElementById('topDarkDeskLbl');if(md)md.textContent=S.dark?'Day mode':'Night mode';
+  var lb=document.getElementById('sideDarkLabel');if(lb)lb.textContent=S.dark?'Day mode':'Night mode';
+}
+function renderTonight(){
+  var wc=weekCost();
+  document.getElementById('stPlanned').textContent=wc.count+' of 7';
+  document.getElementById('stWeekCost').textContent=money(wc.total);
+  var bEl=document.getElementById('stBudget');
+  bEl.textContent=money(S.budget);
+  bEl.classList.toggle('warn',wc.total>S.budget);
+  var tr=document.getElementById('stTrend');
+  if(tr)tr.textContent=wc.total>S.budget?('Over budget by '+money(wc.total-S.budget)):('You have '+money(S.budget-wc.total)+' left in your budget');
+  var t=effTonight();
+  var lab=document.getElementById('tonightLab'),
+      meal=document.getElementById('tonightMeal'),
+      meta=document.getElementById('tonightMeta'),
+      flags=document.getElementById('tonightFlags'),
+      viewBtn=document.getElementById('btnTonightRecipe');
+  lab.textContent=DAYFULL[t.idx]+" — tonight's dinner";
+  var flagHtml='';
+  if(t.mode==='recipe'&&t.recipe){
+    meal.textContent=t.recipe.name;
+    meta.innerHTML='<b>'+fmtTime(t.recipe.time)+'</b> · serves '+t.recipe.serv+' · '+money(t.recipe.cost*t.recipe.serv)+' for the meal'+(t.change==='swap'?' · <b>swapped for something quick</b>':'');
+    var fl=tonightFlags(t.recipe);
+    if(fl.length)flagHtml='<div class="flag">Heads up — '+esc(fl.join(' · '))+'</div>';
+    viewBtn.style.display='';
+    viewBtn.onclick=function(){openDetail(t.recipe.id);};
+  }else if(t.mode==='leftovers'&&t.leftover){
+    meal.textContent='Leftovers: '+t.leftover.name;
+    meta.textContent=(t.leftover.qty?t.leftover.qty+' · ':'')+(t.leftover.note||'From the Use it first shelf');
+    viewBtn.style.display='none';
+  }else if(t.mode==='eatout'){
+    meal.textContent='Eat out tonight';
+    meta.textContent=t.note?('Where: '+t.note):'No cooking tonight — enjoy the evening out.';
+    viewBtn.style.display='none';
+  }else{
+    meal.textContent='Nothing planned yet';
+    meta.textContent='Pick a recipe from the week plan, or shake the Meal Jar below.';
+    viewBtn.style.display='none';
+  }
+  flags.innerHTML=flagHtml;
+  var el=document.getElementById('eatList');
+  el.innerHTML=S.members.map(function(m){
+    var on=t.eating.indexOf(m.id)>=0;
+    return '<div class="eatrow"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><span><b>'+esc(m.name)+'</b>'+(m.notes?' <span class="mut small">· '+esc(m.notes)+'</span>':'')+'</span><input type="checkbox" data-eat="'+m.id+'"'+(on?' checked':'')+'></div>';
+  }).join('')||'<p class="mut">No household members yet — add people in Household.</p>';
+  el.querySelectorAll('[data-eat]').forEach(function(cb){
+    cb.onchange=function(){
+      var id=cb.getAttribute('data-eat');
+      var eating=S.tonight.eating||[];
+      if(cb.checked){if(eating.indexOf(id)<0)eating.push(id);}
+      else eating=eating.filter(function(x){return x!==id;});
+      S.tonight.eating=eating;save();render();
+    };
+  });
+  document.getElementById('btnUndoTonight').style.display=t.change?'':'none';
+  document.getElementById('planState').textContent=t.change?('Tonight only: '+(t.change==='swap'?'swapped to a quick recipe.':t.change==='leftovers'?'leftovers from the shelf.':'eat out.')):'Tonight follows the week plan.';
+  var strip=document.getElementById('weekStrip');
+  strip.innerHTML=S.week.map(function(d,i){
+    var r=d&&d.dinner?recipeById(d.dinner):null;
+    var label=r?r.name:(d&&d.eatOut?'Eat out':(d&&d.leftovers?'Leftovers':'—'));
+    return '<div class="eatrow" style="cursor:pointer" data-day="'+i+'"><span style="width:44px;font-weight:800">'+DAYS[i]+'</span><span class="grow">'+esc(label)+'</span><span class="mut">›</span></div>';
+  }).join('');
+  strip.querySelectorAll('[data-day]').forEach(function(row){
+    row.onclick=function(){show('week');};
+  });
+  var jr=document.getElementById('jarResult');
+  if(jarPick){jr.textContent=jarPick.name+' · '+fmtTime(jarPick.time)+' · '+money(jarPick.cost*jarPick.serv);}
+  document.getElementById('btnJarTonight').style.display=jarPick?'':'none';
+}
+function renderWeek(){
+  var tl=document.getElementById('themeList');
+  tl.innerHTML=DAYS.map(function(d,i){
+    return '<div class="row" style="margin-bottom:6px"><span style="width:70px;font-weight:700">'+DAYFULL[i]+'</span><input type="text" data-theme="'+i+'" value="'+esc(S.themeNights[i]||'')+'" style="flex:1"></div>';
+  }).join('');
+  var wl=document.getElementById('weekList');
+  var today=todayIdx();
+  wl.innerHTML=S.week.map(function(d,i){
+    var r=d&&d.dinner?recipeById(d.dinner):null;
+    var dinnerHtml=r?('<span>'+esc(r.name)+'</span><span class="sc">'+money(r.cost*r.serv)+' · '+fmtTime(r.time)+'</span>'):((d&&d.eatOut)?'<span>Eat out</span>':((d&&d.leftovers)?'<span>Leftovers</span>':'<span class="empty">Tap to pick a recipe</span>'));
+    return '<div class="daycard'+(i===today?' today':'')+'">'
+      +'<div class="dhead"><span class="dname">'+DAYFULL[i]+(i===today?' · Today':'')+'</span><span class="ddate">'+esc(S.themeNights[i]||'')+'</span></div>'
+      +'<div class="slot" data-slot="dinner" data-day="'+i+'"><span class="sl">Dinner</span><span class="sv">'+dinnerHtml+'</span>'+(r?'<button class="sx" data-clear-dinner="'+i+'" title="Clear dinner">✕</button>':'')+'<span class="mut">›</span></div>'
+      +'<div class="slot" data-slot="breakfast" data-day="'+i+'"><span class="sl">Breakfast</span><span class="sv">'+(d&&d.breakfast?esc(d.breakfast):'<span class="empty">Tap to add</span>')+'</span><span class="mut">›</span></div>'
+      +'<div class="slot" data-slot="lunch" data-day="'+i+'"><span class="sl">Lunch</span><span class="sv">'+(d&&d.lunch?esc(d.lunch):'<span class="empty">Tap to add</span>')+'</span><span class="mut">›</span></div>'
+      +'</div>';
+  }).join('');
+  wl.querySelectorAll('[data-clear-dinner]').forEach(function(b){
+    b.onclick=function(ev){
+      ev.stopPropagation();
+      var di=parseInt(b.getAttribute('data-clear-dinner'),10);
+      S.week[di].dinner=null;save();render();
+    };
+  });
+  wl.querySelectorAll('.slot').forEach(function(sl){
+    sl.onclick=function(){
+      var di=parseInt(sl.getAttribute('data-day'),10);
+      var kind=sl.getAttribute('data-slot');
+      if(kind==='dinner'){openPicker(di,'week');return;}
+      var field=kind;
+      var current=(S.week[di]&&S.week[di][field])||'';
+      var val=sl.querySelector('.sv');
+      var inp=document.createElement('input');
+      inp.type='text';inp.value=current;inp.placeholder='Type a quick note…';
+      val.innerHTML='';val.appendChild(inp);inp.focus();
+      var done=false;
+      function finish(commit){
+        if(done)return;done=true;
+        if(commit){S.week[di][field]=inp.value.trim();save();}
+        render();
+      }
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')finish(true);if(e.key==='Escape')finish(false);});
+      inp.addEventListener('blur',function(){finish(true);});
+    };
+  });
+}
+function renderShopping(){
+  document.getElementById('budgetInput').value=S.budget;
+  var wc=weekCost();
+  document.getElementById('shopTotal').textContent=money(wc.total)+' for '+wc.count+' dinners';
+  var bm=document.getElementById('budgetMsg');
+  if(wc.total>S.budget){bm.textContent='Over budget by '+money(wc.total-S.budget)+' — no stress, swap a dinner for a cheaper one or trim the list.';}
+  else{bm.textContent=money(S.budget-wc.total)+' left in the budget for the week.';}
+  var rows=buildShopping();
+  var grouped={};
+  rows.forEach(function(r){(grouped[r.aisle]=grouped[r.aisle]||[]).push(r);});
+  var html='';
+  AISLES.forEach(function(a){
+    var list=grouped[a];
+    if(!list||!list.length)return;
+    html+='<div class="aisle">'+esc(a)+'</div>';
+    list.forEach(function(r){
+      var checked=!!S.shopChecked[r.key];
+      var qtyDisp=r.numeric?formatQty(r.qty):'';
+      html+='<div class="shoprow"><input type="checkbox" data-shop="'+esc(r.key)+'"'+(checked?' checked':'')+'>'
+        +'<span class="nm'+(checked?' done':'')+'">'+esc(r.name)+'</span>'
+        +(r.numeric?'<input type="number" class="qty" min="0" step="0.5" data-qty="'+esc(r.key)+'" value="'+qtyDisp+'">':'<span class="un">as needed</span>')
+        +'<span class="un">'+esc(r.unit||'')+'</span>'
+        +(r.custom?'<button class="btn ghost small" data-del-custom="'+r.id+'">✕</button>':'')
+        +'</div>';
+    });
+  });
+  document.getElementById('shopList').innerHTML=html||'<p class="mut">Nothing here yet — plan a few dinners and the list builds itself.</p>';
+  var badge=document.getElementById('shopBadge');
+  if(badge){var left=rows.filter(function(r){return !S.shopChecked[r.key];}).length;badge.textContent=left>0?String(left):'';}
+  document.querySelectorAll('[data-shop]').forEach(function(cb){
+    cb.onchange=function(){
+      var k=cb.getAttribute('data-shop');
+      if(cb.checked)S.shopChecked[k]=true;else delete S.shopChecked[k];
+      save();render();
+    };
+  });
+  document.querySelectorAll('[data-qty]').forEach(function(inp){
+    inp.onchange=function(){
+      var k=inp.getAttribute('data-qty');
+      var v=parseFloat(inp.value);
+      if(!isNaN(v)&&v>=0)S.shopQty[k]=v;
+      save();render();
+    };
+  });
+  document.querySelectorAll('[data-del-custom]').forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute('data-del-custom');
+      S.customShop=S.customShop.filter(function(c){return c.id!==id;});
+      save();render();
+    };
+  });
+}
+
+function filteredRecipes(list, q, cat){
+  q=String(q||'').toLowerCase().trim();
+  return list.filter(function(r){
+    if(cat&&cat!=='all'){
+      if(cat==='vegetarian'||cat==='quick'){
+        if(r.tags.indexOf(cat)<0)return false;
+      }else if(r.cat!==cat)return false;
+    }
+    if(q){
+      var hay=(r.name+' '+r.tags.join(' ')+' '+(CATS[r.cat]||'')).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function renderRecipes(){
+  var total=allRecipes().length;
+  document.getElementById('recipeCount').textContent=total+' recipes — '+RECIPES.length+' starters';
+  var chips=[['all','All']].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]];})).concat([['vegetarian','Vegetarian'],['quick','Quick']]);
+  document.getElementById('catChips').innerHTML=chips.map(function(c){
+    return '<button data-cat="'+c[0]+'" class="'+(recipeFilter.cat===c[0]?'on':'')+'">'+c[1]+'</button>';
+  }).join('');
+  document.querySelectorAll('#catChips button').forEach(function(b){
+    b.onclick=function(){recipeFilter.cat=b.getAttribute('data-cat');renderRecipes();};
+  });
+  var list=filteredRecipes(allRecipes(), recipeFilter.q, recipeFilter.cat);
+  document.getElementById('recipeGrid').innerHTML=list.map(function(r){
+    return '<div class="rcard" data-recipe="'+r.id+'"><div class="rn">'+esc(r.name)+'</div><div class="rm">'+fmtTime(r.time)+' · serves '+r.serv+' · '+money(r.cost)+' / serving</div><div style="margin-top:6px">'+r.tags.map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join('')+'</div></div>';
+  }).join('')||'<p class="mut">No recipes match that search yet.</p>';
+  document.querySelectorAll('#recipeGrid .rcard').forEach(function(card){
+    card.onclick=function(){openDetail(card.getAttribute('data-recipe'));};
+  });
+}
+function openDetail(id){
+  var r=recipeById(id);
+  if(!r)return;
+  detailId=id;detailServ=r.serv;
+  renderDetail();
+  show('detail');
+}
+function renderDetail(){
+  var r=recipeById(detailId);
+  var card=document.getElementById('detailCard');
+  if(!r){card.innerHTML='<p class="lead">Recipe not found.</p>';return;}
+  var factor=detailServ/r.serv;
+  var isCustom=r.custom===true;
+  var ingHtml=r.ing.map(function(g){
+    var q=scaleQty(g[0],factor);
+    return '<div class="shoprow"><span class="nm">'+esc(g[2])+'</span><span class="un" style="width:auto;text-align:right">'+esc(q+(g[1]?' '+g[1]:''))+'</span></div>';
+  }).join('');
+  card.innerHTML='<h2>'+esc(r.name)+'</h2>'
+    +'<p class="sub">'+esc(CATS[r.cat]||'')+' · '+fmtTime(r.time)+' · '+money(r.cost)+' per serving · '+money(r.cost*detailServ)+' for '+detailServ+' servings</p>'
+    +'<div style="margin-bottom:10px">'+r.tags.map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join('')+(isCustom?' <span class="chip warn">Your recipe</span>':'')+'</div>'
+    +'<label class="lbl">Servings (scales the ingredients)</label>'
+    +'<div class="row"><button class="btn ghost small" id="servMinus">−</button><input type="number" id="servInput" min="1" max="24" step="1" value="'+detailServ+'" style="width:90px;text-align:center"><button class="btn ghost small" id="servPlus">＋</button></div>'
+    +'<h3 style="margin-top:16px">Ingredients</h3>'+ingHtml
+    +'<h3 style="margin-top:16px">Steps</h3>'
+    +r.steps.map(function(s,i){return '<div class="shoprow"><span style="font-weight:800;width:26px;flex:none">'+(i+1)+'.</span><span class="nm">'+esc(s)+'</span></div>';}).join('')
+    +'<div class="row" style="margin-top:16px"><button class="btn" id="btnCookMode">Start Cook Mode</button><button class="btn ghost" id="btnDetailTonight">Add to tonight</button><button class="btn ghost" id="btnDetailDay">Add to a day</button></div>'
+    +(isCustom?'<div class="row" style="margin-top:10px"><button class="btn danger small" id="btnDelRecipe">Delete this recipe</button></div>':'')
+    +'<div class="row" style="margin-top:10px"><button class="btn ghost small" id="btnDetailBack">← Back to recipes</button></div>';
+  document.getElementById('servMinus').onclick=function(){detailServ=Math.max(1,detailServ-1);renderDetail();};
+  document.getElementById('servPlus').onclick=function(){detailServ=Math.min(24,detailServ+1);renderDetail();};
+  document.getElementById('servInput').onchange=function(){
+    var v=parseInt(document.getElementById('servInput').value,10);
+    if(!isNaN(v)&&v>=1&&v<=24)detailServ=v;
+    renderDetail();
+  };
+  document.getElementById('btnCookMode').onclick=function(){startCook(r.id);};
+  document.getElementById('btnDetailTonight').onclick=function(){
+    var t=S.tonight;
+    var today=new Date().toDateString();
+    if(!t||t.date!==today){t={date:today,eating:S.members.map(function(m){return m.id;}),change:null,recipeId:null,leftoverId:null,note:''};S.tonight=t;}
+    t.change='swap';t.recipeId=r.id;t.leftoverId=null;
+    save();render();show('tonight');
+  };
+  document.getElementById('btnDetailDay').onclick=function(){openPicker(null,'detail');};
+  document.getElementById('btnDetailBack').onclick=function(){show('recipes');};
+  var del=document.getElementById('btnDelRecipe');
+  if(del)del.onclick=function(){
+    if(!confirm('Delete this recipe?'))return;
+    S.customRecipes=S.customRecipes.filter(function(x){return x.id!==r.id;});
+    S.week.forEach(function(d){if(d&&d.dinner===r.id)d.dinner=null;});
+    save();render();show('recipes');
+  };
+}
+function renderKitchen(){
+  var kl=document.getElementById('kitchenList');
+  kl.innerHTML=S.kitchen.map(function(k){
+    return '<div class="member"><div class="row"><div class="grow"><span class="mn">'+esc(k.name)+'</span><div class="mut small">'+esc((k.qty?k.qty+' · ':'')+(k.note||''))+'</div></div>'
+      +'<button class="btn small" data-use-kitchen="'+k.id+'">Use tonight</button>'
+      +'<button class="btn ghost small" data-del-kitchen="'+k.id+'">✕</button></div></div>';
+  }).join('')||'<p class="mut">Shelf is empty — add leftovers and freezer items here.</p>';
+  kl.querySelectorAll('[data-use-kitchen]').forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute('data-use-kitchen');
+      var today=new Date().toDateString();
+      var t=S.tonight;
+      if(!t||t.date!==today){t={date:today,eating:S.members.map(function(m){return m.id;}),change:null,recipeId:null,leftoverId:null,note:''};S.tonight=t;}
+      t.change='leftovers';t.leftoverId=id;t.recipeId=null;
+      save();render();show('tonight');
+    };
+  });
+  kl.querySelectorAll('[data-del-kitchen]').forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute('data-del-kitchen');
+      S.kitchen=S.kitchen.filter(function(k){return k.id!==id;});
+      save();render();
+    };
+  });
+}
+function renderHousehold(){
+  var ml=document.getElementById('memberList');
+  ml.innerHTML=S.members.map(function(m){
+    return '<div class="member"><div class="row"><span class="av">'+esc(m.name.charAt(0).toUpperCase())+'</span><span class="mn grow">'+esc(m.name)+'</span><button class="btn ghost small" data-del-member="'+m.id+'">Remove</button></div>'
+      +'<label class="lbl">Notes</label><input type="text" data-notes="'+m.id+'" value="'+esc(m.notes||'')+'" placeholder="e.g. vegetarian, peanut allergy, no mushrooms">'
+      +'</div>';
+  }).join('')||'<p class="mut">No people yet — add your household below.</p>';
+  ml.querySelectorAll('[data-notes]').forEach(function(inp){
+    inp.onchange=function(){
+      var id=inp.getAttribute('data-notes');
+      var m=S.members.find(function(x){return x.id===id;});
+      if(m){m.notes=inp.value.trim();save();render();}
+    };
+  });
+  ml.querySelectorAll('[data-del-member]').forEach(function(b){
+    b.onclick=function(){
+      if(!confirm('Remove this person?'))return;
+      var id=b.getAttribute('data-del-member');
+      S.members=S.members.filter(function(m){return m.id!==id;});
+      save();render();
+    };
+  });
+}
+function renderSettings(){
+  var bn=document.getElementById('backupNote');
+  if(S.lastBackup&&Date.now()-S.lastBackup>30*24*3600*1000){
+    bn.innerHTML='<div class="notice">Your last backup was more than 30 days ago. Export a fresh backup below so your meals are safe.</div>';
+  }else if(S.lastBackup){
+    bn.innerHTML='<p class="lead">Last backup: '+new Date(S.lastBackup).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'.</p>';
+  }else{bn.innerHTML='';}
+}
+function renderPrint(){
+  var ps=document.getElementById('printSheet');
+  if(!ps)return;
+  var wc=weekCost();
+  var rows=S.week.map(function(d,i){
+    var r=d&&d.dinner?recipeById(d.dinner):null;
+    var label=r?r.name:(d&&d.eatOut?'Eat out':(d&&d.leftovers?'Leftovers':'—'));
+    return '<tr><td>'+DAYFULL[i]+'</td><td>'+esc(label)+'</td><td class="r">'+(r?money(r.cost*r.serv):'')+'</td></tr>';
+  }).join('');
+  var shop=buildShopping();
+  var shopRows=shop.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="r">'+(r.numeric?formatQty(r.qty)+' '+r.unit:'')+'</td></tr>';}).join('');
+  ps.innerHTML='<h1>SafeSpends Meal Plan</h1><p>Printed '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</p>'
+    +'<h2>This week</h2><table>'+rows+'</table>'
+    +'<p>Dinners total: '+money(wc.total)+' · Weekly budget: '+money(S.budget)+'</p>'
+    +'<h2>Shopping list</h2><table>'+shopRows+'</table>'
+    +'<p>SafeSpends Meal Planner is a planning tool, not nutrition or medical advice.</p>';
+}
+
+function download(name,text,mime){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:mime}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function show(v){
+  curView=v;
+  if(v!=='cook')stopTimer();
+  document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('on',el.id==='view-'+v);});
+  document.querySelectorAll('.side button.nav').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});
+  document.querySelectorAll('nav.bot button[data-v]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});
+  closeSheet();closePicker();
+  document.documentElement.scrollTop=0;
+  var tt=document.getElementById('topTitle');if(tt)tt.textContent=TITLES[v]||'Tonight';
+}
+function addRecipe(){
+  show('recipes');
+  var f=document.getElementById('nrName');if(f)f.focus();
+}
+function openSheet(){
+  document.getElementById('navSheet').classList.add('open');
+  document.getElementById('scrim').classList.add('open');
+}
+function closeSheet(){
+  var s=document.getElementById('navSheet');if(s)s.classList.remove('open');
+  var o=document.getElementById('scrim');if(o)o.classList.remove('open');
+}
+function openPicker(day, mode){
+  pickDay=day; pickMode=mode||'week'; pickFilter={q:'',cat:'all'};
+  document.getElementById('pickSearch').value='';
+  document.getElementById('pickTitle').textContent=pickMode==='detail'?'Add to a day':('Pick a dinner — '+DAYFULL[day]);
+  renderPickList();
+  document.getElementById('pickSheet').classList.add('open');
+  document.getElementById('pickScrim').classList.add('open');
+}
+function closePicker(){
+  var s=document.getElementById('pickSheet');if(s)s.classList.remove('open');
+  var o=document.getElementById('pickScrim');if(o)o.classList.remove('open');
+}
+function renderPickList(){
+  var chips=[['all','All']].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]];})).concat([['vegetarian','Vegetarian'],['quick','Quick']]);
+  document.getElementById('pickChips').innerHTML=chips.map(function(c){
+    return '<button data-cat="'+c[0]+'" class="'+(pickFilter.cat===c[0]?'on':'')+'">'+c[1]+'</button>';
+  }).join('');
+  document.querySelectorAll('#pickChips button').forEach(function(b){
+    b.onclick=function(){pickFilter.cat=b.getAttribute('data-cat');renderPickList();};
+  });
+  var listEl=document.getElementById('pickList');
+  var showActions=pickMode==='week';
+  document.getElementById('pickEatOut').style.display=showActions?'':'none';
+  document.getElementById('pickLeft').style.display=showActions?'':'none';
+  document.getElementById('pickClear').style.display=showActions?'':'none';
+  if(pickMode==='detail'){
+    listEl.innerHTML=S.week.map(function(d,i){
+      var r=d&&d.dinner?recipeById(d.dinner):null;
+      return '<button class="trow" data-pick-day="'+i+'"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span><span><span class="t">'+DAYFULL[i]+'</span><span class="d">'+(r?esc(r.name):'Not planned yet')+'</span></span><span class="chev">›</span></button>';
+    }).join('');
+    listEl.querySelectorAll('[data-pick-day]').forEach(function(b){
+      b.onclick=function(){
+        var di=parseInt(b.getAttribute('data-pick-day'),10);
+        S.week[di].dinner=detailId;S.week[di].eatOut=false;S.week[di].leftovers=false;
+        save();render();closePicker();show('week');
+      };
+    });
+    return;
+  }
+  var list=filteredRecipes(allRecipes(), pickFilter.q, pickFilter.cat);
+  listEl.innerHTML=list.map(function(r){
+    return '<button class="trow" data-pick-recipe="'+r.id+'"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.4"/></svg></span><span><span class="t">'+esc(r.name)+'</span><span class="d">'+fmtTime(r.time)+' · '+money(r.cost)+' / serving</span></span><span class="chev">›</span></button>';
+  }).join('')||'<p class="mut">No recipes match that search yet.</p>';
+  listEl.querySelectorAll('[data-pick-recipe]').forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute('data-pick-recipe');
+      S.week[pickDay].dinner=id;S.week[pickDay].eatOut=false;S.week[pickDay].leftovers=false;
+      save();render();closePicker();
+    };
+  });
+}
+document.getElementById('pickEatOut').onclick=function(){
+  if(pickDay==null)return;
+  S.week[pickDay].dinner=null;S.week[pickDay].eatOut=true;S.week[pickDay].leftovers=false;
+  save();render();closePicker();
+};
+document.getElementById('pickLeft').onclick=function(){
+  if(pickDay==null)return;
+  S.week[pickDay].dinner=null;S.week[pickDay].eatOut=false;S.week[pickDay].leftovers=true;
+  save();render();closePicker();
+};
+document.getElementById('pickClear').onclick=function(){
+  if(pickDay==null)return;
+  S.week[pickDay].dinner=null;S.week[pickDay].eatOut=false;S.week[pickDay].leftovers=false;
+  save();render();closePicker();
+};
+document.getElementById('pickX').onclick=closePicker;
+document.getElementById('pickScrim').onclick=closePicker;
+document.getElementById('pickSearch').addEventListener('input',function(){pickFilter.q=this.value;renderPickList();});
+function swapToQuick(){
+  var t=effTonight();
+  var cur=t.recipe?t.recipe.id:null;
+  var pool=allRecipes().filter(function(r){return r.tags.indexOf('quick')>=0&&r.id!==cur;});
+  var noClash=pool.filter(function(r){return !clashesWithAnyone(r);});
+  if(noClash.length)pool=noClash;
+  if(!pool.length)return false;
+  var pick=pool[Math.floor(Math.random()*pool.length)];
+  var today=new Date().toDateString();
+  var st=S.tonight;
+  if(!st||st.date!==today){st={date:today,eating:S.members.map(function(m){return m.id;}),change:null,recipeId:null,leftoverId:null,note:''};S.tonight=st;}
+  st.change='swap';st.recipeId=pick.id;st.leftoverId=null;
+  save();render();
+  return true;
+}
+document.getElementById('btnEasySwap').onclick=function(){swapToQuick();};
+document.getElementById('btnPlanSwap').onclick=function(){swapToQuick();};
+document.getElementById('btnPlanLeft').onclick=function(){
+  var box=document.getElementById('planLeftPick');
+  document.getElementById('planOutNote').style.display='none';
+  if(!S.kitchen.length){
+    box.innerHTML='<p class="mut">Nothing on the Use it first shelf yet — add leftovers in Kitchen.</p>';
+  }else{
+    box.innerHTML=S.kitchen.map(function(k){
+      return '<button class="trow" data-plan-left="'+k.id+'"><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M4.5 8l15 8M19.5 8l-15 8"/></svg></span><span><span class="t">'+esc(k.name)+'</span><span class="d">'+esc((k.qty?k.qty+' · ':'')+(k.note||''))+'</span></span><span class="chev">›</span></button>';
+    }).join('');
+    box.querySelectorAll('[data-plan-left]').forEach(function(b){
+      b.onclick=function(){
+        var id=b.getAttribute('data-plan-left');
+        var today=new Date().toDateString();
+        var t=S.tonight;
+        if(!t||t.date!==today){t={date:today,eating:S.members.map(function(m){return m.id;}),change:null,recipeId:null,leftoverId:null,note:''};S.tonight=t;}
+        t.change='leftovers';t.leftoverId=id;t.recipeId=null;
+        save();render();
+      };
+    });
+  }
+  box.style.display='block';
+};
+document.getElementById('btnPlanOut').onclick=function(){
+  document.getElementById('planLeftPick').style.display='none';
+  document.getElementById('planOutNote').style.display='block';
+};
+document.getElementById('btnPlanOutSave').onclick=function(){
+  var today=new Date().toDateString();
+  var t=S.tonight;
+  if(!t||t.date!==today){t={date:today,eating:S.members.map(function(m){return m.id;}),change:null,recipeId:null,leftoverId:null,note:''};S.tonight=t;}
+  t.change='eatout';t.recipeId=null;t.leftoverId=null;
+  t.note=document.getElementById('eatOutNote').value.trim();
+  save();render();
+};
+document.getElementById('btnUndoTonight').onclick=function(){
+  var t=S.tonight;
+  if(t){t.change=null;t.recipeId=null;t.leftoverId=null;t.note='';}
+  save();render();
+};
+document.getElementById('btnShake').onclick=function(){
+  var face=document.getElementById('jarFace');
+  var res=document.getElementById('jarResult');
+  face.classList.add('shake');
+  var names=allRecipes();
+  var n=0;
+  if(jarTimer)clearInterval(jarTimer);
+  jarTimer=setInterval(function(){
+    var r=names[Math.floor(Math.random()*names.length)];
+    res.textContent=r.name+'…';
+    n++;
+    if(n>10){
+      clearInterval(jarTimer);jarTimer=null;
+      face.classList.remove('shake');
+      jarPick=names[Math.floor(Math.random()*names.length)];
+      res.textContent=jarPick.name+' · '+fmtTime(jarPick.time)+' · '+money(jarPick.cost*jarPick.serv);
+      document.getElementById('btnJarTonight').style.display='';
+    }
+  },90);
+};
+document.getElementById('btnJarTonight').onclick=function(){
+  if(!jarPick)return;
+  var today=new Date().toDateString();
+  var t=S.tonight;
+  if(!t||t.date!==today){t={date:today,eating:S.members.map(function(m){return m.id;}),change:null,recipeId:null,leftoverId:null,note:''};S.tonight=t;}
+  t.change='swap';t.recipeId=jarPick.id;t.leftoverId=null;
+  save();render();
+  var hero=document.getElementById('tonightHero');
+  if(hero){hero.classList.remove('flash');void hero.offsetWidth;hero.classList.add('flash');}
+};
+function jumpToJar(){
+  show('tonight');
+  setTimeout(function(){
+    var el=document.getElementById('jarCard');
+    if(!el)return;
+    if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+    el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  },60);
+}
+document.getElementById('btnFillWeek').onclick=function(){
+  var n=fillWeek();
+  document.getElementById('fillMsg').textContent=n?('Filled '+n+' empty dinner'+(n>1?'s':'')+' — theme nights and household notes were followed where possible.'):'Every dinner is already planned.';
+};
+document.getElementById('btnThemeEdit').onclick=function(){
+  var c=document.getElementById('themeCard');
+  c.style.display=c.style.display==='none'?'':'none';
+};
+document.getElementById('btnThemeSave').onclick=function(){
+  document.querySelectorAll('#themeList [data-theme]').forEach(function(inp){
+    var i=parseInt(inp.getAttribute('data-theme'),10);
+    if(inp.value.trim())S.themeNights[i]=inp.value.trim();
+  });
+  save();render();
+  document.getElementById('themeCard').style.display='none';
+};
+document.getElementById('budgetInput').onchange=function(){
+  var v=parseFloat(this.value);
+  if(!isNaN(v)&&v>=0){S.budget=v;save();render();}
+};
+function shopCsv(){
+  var rows=buildShopping();
+  var out=[['Item','Quantity','Unit','Aisle']];
+  rows.forEach(function(r){out.push([r.name,r.numeric?formatQty(r.qty):'',r.unit,r.aisle]);});
+  return out.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+}
+document.getElementById('btnShopCsv').onclick=function(){download('safespends-meal-shopping.csv',shopCsv(),'text/csv');};
+document.getElementById('btnShopCsv2').onclick=function(){download('safespends-meal-shopping.csv',shopCsv(),'text/csv');};
+document.getElementById('btnClearChecks').onclick=function(){S.shopChecked={};save();render();};
+document.getElementById('btnAddCustom').onclick=function(){
+  var name=document.getElementById('csName').value.trim();
+  var qty=parseFloat(document.getElementById('csQty').value);
+  var unit=document.getElementById('csUnit').value.trim();
+  var aisle=document.getElementById('csAisle').value;
+  if(!name)return;
+  S.customShop.push({id:'c'+Date.now(),name:name,qty:isNaN(qty)?0:qty,unit:unit,aisle:aisle});
+  document.getElementById('csName').value='';document.getElementById('csQty').value='';document.getElementById('csUnit').value='';
+  save();render();
+};
+document.getElementById('btnAddKitchen').onclick=function(){
+  var name=document.getElementById('kName').value.trim();
+  if(!name)return;
+  S.kitchen.push({id:'k'+Date.now(),name:name,qty:document.getElementById('kQty').value.trim(),note:document.getElementById('kNote').value.trim()});
+  document.getElementById('kName').value='';document.getElementById('kQty').value='';document.getElementById('kNote').value='';
+  save();render();
+};
+document.getElementById('btnAddMember').onclick=function(){
+  var name=document.getElementById('mName').value.trim();
+  if(!name)return;
+  S.members.push({id:'m'+Date.now(),name:name,notes:document.getElementById('mNotes').value.trim()});
+  document.getElementById('mName').value='';document.getElementById('mNotes').value='';
+  save();render();
+};
+function guessAisle(name){
+  var n=String(name).toLowerCase();
+  if(/chicken|beef|pork|fish|shrimp|salmon|steak|sausage|tuna|bacon|pepperoni|fillet|thigh|drumstick|ground/.test(n))return 'Meat & Seafood';
+  if(/milk|cheese|cream|butter|egg|yogurt|mozzarella|parmesan|cheddar|ricotta/.test(n))return 'Dairy & Eggs';
+  if(/frozen/.test(n))return 'Frozen';
+  if(/bread|dough|bun|tortilla|flatbread|roll/.test(n))return 'Bakery';
+  if(/tomato|onion|garlic|pepper|lettuce|carrot|potato|spinach|basil|cilantro|parsley|lemon|lime|avocado|cucumber|zucchini|broccoli|celery|leek|mushroom|apple|orange|cabbage/.test(n))return 'Produce';
+  return 'Pantry';
+}
+function parseIngLine(line){
+  var toks=line.trim().split(/\s+/);
+  var qty='',unit='',name=line.trim();
+  var q1=parseQty(toks[0]);
+  if(q1!==null){
+    if(toks.length>=3&&parseQty(toks[1])!==null&&/^[\d\/]+$/.test(toks[1])){
+      qty=toks[0]+' '+toks[1];unit=toks[2]||'';name=toks.slice(3).join(' ')||line;
+    }else if(toks.length>=2){
+      qty=toks[0];unit=toks[1];name=toks.slice(2).join(' ')||line;
+    }else{qty=toks[0];unit='';name='';}
+  }
+  return [qty,unit,name||line,guessAisle(name||line)];
+}
+document.querySelectorAll('#nrTags button').forEach(function(b){
+  b.onclick=function(){b.classList.toggle('on');};
+});
+document.getElementById('btnSaveRecipe').onclick=function(){
+  var name=document.getElementById('nrName').value.trim();
+  var time=parseInt(document.getElementById('nrTime').value,10);
+  var serv=parseInt(document.getElementById('nrServ').value,10);
+  var cost=parseFloat(document.getElementById('nrCost').value);
+  var cat=document.getElementById('nrCat').value;
+  var msg=document.getElementById('nrMsg');
+  var ingLines=document.getElementById('nrIng').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  var stepLines=document.getElementById('nrSteps').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  if(!name||isNaN(time)||time<1||isNaN(serv)||serv<1||isNaN(cost)||cost<0||!ingLines.length||!stepLines.length){
+    msg.textContent='Please fill in a name, time, servings, cost, at least one ingredient and one step.';
+    return;
+  }
+  var tags=[];
+  document.querySelectorAll('#nrTags button.on').forEach(function(b){tags.push(b.getAttribute('data-tag'));});
+  var rec={id:'c'+Date.now(),cat:cat,name:name,time:time,serv:serv,cost:cost,tags:tags,ing:ingLines.map(parseIngLine),steps:stepLines,custom:true};
+  S.customRecipes.push(rec);
+  ['nrName','nrTime','nrServ','nrCost','nrIng','nrSteps'].forEach(function(id){document.getElementById(id).value='';});
+  document.querySelectorAll('#nrTags button.on').forEach(function(b){b.classList.remove('on');});
+  msg.textContent='Recipe saved.';
+  save();render();openDetail(rec.id);
+};
+function startCook(id){
+  var r=recipeById(id);if(!r)return;
+  cookState={id:id,step:0};
+  stopTimer();
+  timerLeft=10*60;
+  document.getElementById('timerDisp').textContent='10:00';
+  document.getElementById('timerMsg').textContent='';
+  renderCookStep();
+  show('cook');
+}
+function renderCookStep(){
+  var r=recipeById(cookState.id);if(!r)return;
+  document.getElementById('cookTitle').textContent='Cook Mode — '+r.name;
+  document.getElementById('cookSub').textContent='Step '+(cookState.step+1)+' of '+r.steps.length+' · '+fmtTime(r.time)+' total';
+  document.getElementById('cookStep').textContent=r.steps[cookState.step];
+}
+document.getElementById('btnStepPrev').onclick=function(){if(cookState.step>0){cookState.step--;renderCookStep();}};
+document.getElementById('btnStepNext').onclick=function(){
+  var r=recipeById(cookState.id);
+  if(r&&cookState.step<r.steps.length-1){cookState.step++;renderCookStep();}
+};
+document.getElementById('btnExitCook').onclick=function(){
+  stopTimer();
+  if(cookState.id){openDetail(cookState.id);}else{show('recipes');}
+};
+function fmtClock(sec){
+  var m=Math.floor(sec/60), s=sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function stopTimer(){
+  if(timerId){clearInterval(timerId);timerId=null;}
+  timerRunning=false;
+  var b=document.getElementById('btnTimerStart');if(b)b.textContent='Start';
+}
+document.getElementById('btnTimerStart').onclick=function(){
+  if(timerRunning){stopTimer();return;}
+  if(timerLeft<=0){
+    var mins=parseInt(document.getElementById('timerMin').value,10);
+    if(isNaN(mins)||mins<1)mins=10;
+    timerLeft=mins*60;
+  }
+  timerRunning=true;
+  document.getElementById('btnTimerStart').textContent='Pause';
+  document.getElementById('timerMsg').textContent='';
+  timerId=setInterval(function(){
+    timerLeft--;
+    document.getElementById('timerDisp').textContent=fmtClock(Math.max(0,timerLeft));
+    if(timerLeft<=0){
+      stopTimer();
+      document.getElementById('timerMsg').textContent='Time is up — check the stove.';
+      try{
+        var ctx=new (window.AudioContext||window.webkitAudioContext)();
+        var o=ctx.createOscillator();o.connect(ctx.destination);o.frequency.value=880;o.start();o.stop(ctx.currentTime+0.4);
+      }catch(e){}
+    }
+  },1000);
+};
+document.getElementById('btnTimerReset').onclick=function(){
+  stopTimer();
+  var mins=parseInt(document.getElementById('timerMin').value,10)||10;
+  timerLeft=mins*60;
+  document.getElementById('timerDisp').textContent=fmtClock(timerLeft);
+  document.getElementById('timerMsg').textContent='';
+};
+function toggleDark(){S.dark=!S.dark;save();render();}
+document.querySelectorAll('[data-dark-toggle]').forEach(function(b){
+  b.addEventListener('click',toggleDark);
+});
+document.getElementById('btnExport').onclick=function(){
+  S.lastBackup=Date.now();save();render();
+  download('safespends-meal-backup.json',JSON.stringify(S,null,2),'application/json');
+};
+document.getElementById('fileImport').onchange=function(ev){
+  var f=ev.target.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var data=JSON.parse(rd.result);
+      if(!data||!Array.isArray(data.week)||data.week.length!==7||!Array.isArray(data.members))throw new Error('bad file');
+      S=data;
+      if(!Array.isArray(S.kitchen))S.kitchen=[];
+      if(!Array.isArray(S.themeNights)||S.themeNights.length!==7)S.themeNights=sampleData().themeNights;
+      if(!Array.isArray(S.customRecipes))S.customRecipes=[];
+      if(!Array.isArray(S.customShop))S.customShop=[];
+      if(!S.shopChecked)S.shopChecked={};
+      if(!S.shopQty)S.shopQty={};
+      if(typeof S.budget!=='number')S.budget=120;
+      save();render();
+    }catch(e){alert('That file could not be imported. Please choose a backup exported from this planner.');}
+  };
+  rd.readAsText(f);
+};
+document.getElementById('setCurrency').onchange=function(){S.currency=this.value;save();render();};
+document.querySelectorAll('[data-ts]').forEach(function(b){
+  b.onclick=function(){S.textSize=parseInt(b.getAttribute('data-ts'),10);save();render();};
+});
+document.getElementById('btnEasy').onclick=function(){S.easyFont=!S.easyFont;save();render();};
+document.getElementById('btnHide').onclick=function(){S.hideAmounts=!S.hideAmounts;save();render();};
+document.getElementById('btnClear').onclick=function(){
+  if(!confirm('Clear everything on this device?'))return;
+  var keep={currency:S.currency,textSize:S.textSize,easyFont:S.easyFont,hideAmounts:S.hideAmounts,dark:S.dark};
+  var fresh=sampleData();
+  fresh.currency=keep.currency;fresh.textSize=keep.textSize;fresh.easyFont=keep.easyFont;fresh.hideAmounts=keep.hideAmounts;fresh.dark=keep.dark;
+  fresh.setupDone=true;
+  S=fresh;
+  save();render();
+};
+function wireSearch(el){
+  if(!el)return;
+  el.addEventListener('input',function(){
+    recipeFilter.q=el.value;
+    if(curView!=='recipes'&&el.value.trim()){show('recipes');}
+    var rs=document.getElementById('recipeSearch');
+    if(rs&&rs!==el)rs.value=el.value;
+    renderRecipes();
+  });
+}
+wireSearch(document.getElementById('topSearch'));
+wireSearch(document.getElementById('topSearchDesk'));
+document.getElementById('recipeSearch').addEventListener('input',function(){recipeFilter.q=this.value;renderRecipes();});
+document.querySelectorAll('.side button.nav[data-v]').forEach(function(b){
+  b.addEventListener('click',function(){show(b.getAttribute('data-v'));});
+});
+document.querySelectorAll('nav.bot button[data-v]').forEach(function(b){
+  b.addEventListener('click',function(){show(b.getAttribute('data-v'));});
+});
+document.querySelectorAll('#navSheet .trow[data-v]').forEach(function(b){
+  b.addEventListener('click',function(){show(b.getAttribute('data-v'));});
+});
+var sa=document.getElementById('statArrow');
+if(sa)sa.addEventListener('click',function(){show('week');});
+document.getElementById('sideAdd').onclick=addRecipe;
+document.getElementById('topAdd').onclick=addRecipe;
+document.getElementById('navPlus').onclick=jumpToJar;
+document.getElementById('sheetAdd').onclick=addRecipe;
+document.getElementById('sheetJar').onclick=jumpToJar;
+document.getElementById('botMore').onclick=openSheet;
+document.getElementById('sheetX').onclick=closeSheet;
+document.getElementById('scrim').onclick=closeSheet;
+document.querySelectorAll('[data-print]').forEach(function(b){
+  b.addEventListener('click',function(){closeSheet();window.print();});
+});
+function buildSetupThemes(){
+  document.getElementById('suThemes').innerHTML=DAYS.map(function(d,i){
+    return '<div class="row" style="margin-bottom:6px"><span style="width:70px;font-weight:700">'+DAYFULL[i]+'</span><input type="text" data-su-theme="'+i+'" value="'+esc(S.themeNights[i]||'')+'" style="flex:1"></div>';
+  }).join('');
+}
+function closeSetup(){document.getElementById('setupOverlay').classList.remove('open');}
+document.getElementById('btnSetupDone').onclick=function(){
+  var names=[1,2,3,4].map(function(i){return document.getElementById('suM'+i).value.trim();}).filter(Boolean);
+  if(names.length){
+    var notes={Sarah:'No cilantro',Tom:'Peanut allergy',Ella:'Vegetarian',Max:'No mushrooms'};
+    S.members=names.map(function(n,i){return {id:'m'+(i+1)+Date.now(),name:n,notes:notes[n]||''};});
+  }
+  var b=parseFloat(document.getElementById('suBudget').value);
+  if(!isNaN(b)&&b>=0)S.budget=b;
+  document.querySelectorAll('[data-su-theme]').forEach(function(inp){
+    var i=parseInt(inp.getAttribute('data-su-theme'),10);
+    if(inp.value.trim())S.themeNights[i]=inp.value.trim();
+  });
+  S.setupDone=true;save();closeSetup();render();
+};
+document.getElementById('btnSetupSkip').onclick=function(){S.setupDone=true;save();closeSetup();render();};
+document.getElementById('btnRedoSetup').onclick=function(){
+  buildSetupThemes();
+  document.getElementById('setupOverlay').classList.add('open');
+};
+function rescueVals(vw, sw, ow, framed){
+  if(vw===undefined)vw=window.innerWidth;
+  if(sw===undefined)sw=(window.screen?window.screen.width:0);
+  if(ow===undefined)ow=(typeof window.outerWidth==='number'?window.outerWidth:0);
+  if(framed===undefined)framed=(window.self!==window.top);
+  return {vw:vw,sw:sw,ow:ow,framed:framed};
+}
+function needsRescue(vw, sw, ow, framed){
+  var v=rescueVals(vw, sw, ow, framed);
+  return (v.vw>700&&v.sw>0&&v.sw<500) || v.framed || (v.ow>0&&v.vw-v.ow>200);
+}
+function applyRescue(vw, sw, ow, framed){
+  var v=rescueVals(vw, sw, ow, framed);
+  if(!needsRescue(v.vw, v.sw, v.ow, v.framed))return;
+  document.body.classList.add('force-mobile');
+  var m=document.querySelector('meta[name="viewport"]');
+  var target=0;
+  [v.sw, v.ow].forEach(function(n){if(n>0&&(target===0||n<target))target=n;});
+  if(m&&target>0&&target<v.vw)m.setAttribute('content','width='+target+', initial-scale=1, viewport-fit=cover');
+}
+window.__meal={money:money,parseQty:parseQty,formatQty:formatQty,scaleQty:scaleQty,clashReasons:clashReasons,clashesWithAnyone:clashesWithAnyone,buildShopping:buildShopping,weekCost:weekCost,fillWeek:fillWeek,themeCat:themeCat,recipeById:recipeById,effTonight:effTonight,RECIPES:RECIPES,allRecipes:allRecipes,sampleData:sampleData,getS:function(){return S;}};
+window.__mealNav={show:show,addRecipe:addRecipe,openSheet:openSheet,closeSheet:closeSheet,openPicker:openPicker,closePicker:closePicker,needsRescue:needsRescue,applyRescue:applyRescue,rescueVals:rescueVals,jumpToJar:jumpToJar,startCook:startCook};
+buildSetupThemes();
+if(!S.setupDone){document.getElementById('setupOverlay').classList.add('open');}
+applyRescue();
+render();
+</script>
+</body>
+</html>
